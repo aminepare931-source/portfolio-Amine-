@@ -23,17 +23,23 @@ export default function ContactBig() {
     <section ref={root} id="contact" className="relative overflow-hidden px-5 sm:px-10 pt-28 pb-16 mt-10" style={{ background: 'linear-gradient(180deg, #050b1f, #0446b0 60%, #0068e8)' }}>
       <div className="max-w-[1400px] mx-auto relative">
         <div className="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-6">— {t('Une idée, un projet ?', 'An idea, a project?')}</div>
-        <h2 className="font-display font-bold tracking-[-0.05em] leading-[0.85] text-[clamp(70px,20vw,300px)]">
+        <h2 className="font-display font-bold tracking-[-0.05em] leading-[0.85] text-[clamp(44px,13.2vw,230px)]">
           <span className="w-mask block"><span className="ct-w w-in">{t('PARLONS', 'LET’S')}</span></span>
           <span className="w-mask block"><span className="ct-w w-in outline-text">{t('ENSEMBLE', 'TALK')}<span className="text-gold" style={{ WebkitTextStroke: 0 }}>.</span></span></span>
         </h2>
-        <img src="/assets/avatar/thumbs.webp" alt="" className="ct-av absolute right-[-6%] sm:right-0 bottom-[-6%] w-[48vw] sm:w-[26vw] max-w-[380px] pointer-events-none" />
+        <div className="ct-av relative mt-10 ml-auto mr-2 w-[56vw] sm:mt-0 sm:absolute sm:right-4 sm:bottom-[-4%] sm:w-[22vw] max-w-[340px] pointer-events-none">
+          <img src="/assets/contact-avatar.jpg" alt="Mouhamed Amine Paré" className="w-full aspect-[4/5] object-cover object-top rounded-[28px] border-4 border-white/30" />
+          <img src="/assets/avatar/thumbs.webp" alt="" className="floaty absolute -left-[28%] -bottom-[6%] w-[52%]" />
+        </div>
         <div className="mt-12 flex flex-wrap gap-3 relative z-10">
           <Magnetic className="ct-b"><a href={`https://wa.me/${s.whatsapp}?text=Bonjour%20Amine%2C%20je%20souhaite%20discuter%20d%27un%20projet`} target="_blank" rel="noreferrer" className="inline-flex px-8 py-5 rounded-full bg-gold text-bg font-bold">WhatsApp ↗</a></Magnetic>
           <Magnetic className="ct-b"><a href={`mailto:${s.email}`} className="inline-flex px-8 py-5 rounded-full bg-ink text-bg font-bold">{t('Écrire un e-mail', 'Send an email')}</a></Magnetic>
           <Magnetic className="ct-b"><Link to="/contact" className="inline-flex px-8 py-5 rounded-full border border-white/40 font-semibold backdrop-blur">{t('Formulaire', 'Contact form')}</Link></Magnetic>
         </div>
         <div className="ct-b mt-10 font-mono text-sm text-white/70">{s.email} · {s.phone}</div>
+        <div className="ct-b mt-4 flex flex-wrap gap-3 text-sm font-mono relative z-10">
+          {[['GitHub', 'https://github.com/aminepare931-source'], ['LinkedIn', s.linkedin], ['TikTok', s.tiktok], ['Facebook', s.facebook], [s.store_label || 'Boutique', s.store_url], ['CV PDF', '/assets/cv.pdf']].filter(([, u]) => u).map(([n, u]) => <a key={n as string} href={u as string} target="_blank" rel="noreferrer" className="px-4 py-2 rounded-full border border-white/30 hover:bg-white hover:text-bg transition-colors">{n}</a>)}
+        </div>
       </div>
     </section>
   )

@@ -36,7 +36,7 @@ export default function App() {
               <Route path="/a-propos" element={<Navigate to="/#about" replace />} />
               <Route path="/competences" element={<Navigate to="/#skills" replace />} />
               <Route path="/parcours" element={<Navigate to="/#journey" replace />} />
-              <Route path="/galerie" element={<Navigate to="/" replace />} />
+              <Route path="/galerie" element={<Navigate to="/#galerie" replace />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

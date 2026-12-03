@@ -1,41 +1,56 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { gsap, prefersReduced } from '../lib/motion'
 import { useLanguage } from '../context/LanguageContext'
+import { getCategories } from '../data/skillsData'
 
 export default function SkillsRows() {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
-  const ROWS: [string, string[]][] = [
-    [t('Langages', 'Languages'), ['TypeScript', 'Python', 'C / C++', 'PHP', 'Go', 'Bash', 'SQL']],
-    ['Frontend', ['React', 'Vite', 'Tailwind', 'GSAP', 'Framer Motion', 'Three.js']],
-    ['Backend & Cloud', ['Node.js', 'Supabase', 'PostgreSQL', 'Cloudflare', 'Vercel', 'Firebase']],
-    [t('IA & Automatisation', 'AI & Automation'), ['Gemini', 'WhatsApp API', 'Webhooks', 'Bots Python']],
-    [t('Cybersécurité', 'Security'), ['OWASP', 'JWT / OAuth2', 'Hardening', 'WAF']],
-    ['Mobile Money', ['CinetPay', 'Orange Money', 'Moov Money']],
-  ]
+  const cats = getCategories(t)
+  const [tab, setTab] = useState(0)
+  const cat = cats[tab]
+
   useLayoutEffect(() => {
     if (prefersReduced()) return
     const ctx = gsap.context(() => {
-      gsap.utils.toArray<HTMLElement>('.sk-row').forEach((r) => {
-        const tl = gsap.timeline({ scrollTrigger: { trigger: r, start: 'top 85%' } })
-        tl.from(r.querySelector('.sk-line'), { scaleX: 0, duration: 1, ease: 'power3.inOut' })
-          .from(r.querySelector('.sk-t'), { yPercent: 110, duration: 0.8, ease: 'power4.out' }, 0.1)
-          .from(r.querySelectorAll('.sk-p'), { y: 24, opacity: 0, stagger: 0.05, duration: 0.5 }, 0.3)
-      })
+      gsap.fromTo('.sk-card', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.07, duration: 0.6, ease: 'power3.out' })
+      gsap.fromTo('.sk-bar', { scaleX: 0 }, { scaleX: 1, stagger: 0.07, duration: 1.1, ease: 'power3.out', delay: 0.15 })
+    }, root)
+    return () => ctx.revert()
+  }, [tab])
+  useLayoutEffect(() => {
+    if (prefersReduced()) return
+    const ctx = gsap.context(() => {
+      gsap.from('.sk-h', { yPercent: 110, stagger: 0.1, duration: 1, ease: 'power4.out', scrollTrigger: { trigger: root.current, start: 'top 75%' } })
     }, root)
     return () => ctx.revert()
   }, [])
   return (
     <section ref={root} id="skills" className="px-5 sm:px-10 py-24 max-w-[1400px] mx-auto">
-      <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)] mb-14">{t('Ma', 'My')} <span className="accent-serif">{t('boîte à outils', 'toolbox')}</span></h2>
-      {ROWS.map(([name, pills]) => (
-        <div key={name} className="sk-row group relative py-7 sm:py-9 grid md:grid-cols-[minmax(240px,1fr)_2fr] gap-4 md:gap-10 items-center">
-          <div className="sk-line absolute top-0 left-0 right-0 h-px bg-line origin-left" />
-          <div className="w-mask"><div className="sk-t w-in"><h3 className="font-display font-bold text-3xl sm:text-5xl tracking-tight group-hover:text-gold group-hover:translate-x-2 transition-all duration-300">{name}</h3></div></div>
-          <div className="flex flex-wrap gap-2.5">{pills.map((p) => <span key={p} className="sk-p px-4 py-2 rounded-full border border-line text-sm font-mono hover:bg-gold hover:text-bg hover:border-gold transition-colors">{p}</span>)}</div>
-        </div>
-      ))}
-      <div className="h-px bg-line" />
+      <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)] mb-10">
+        <span className="w-mask"><span className="sk-h w-in">{t('Compétences &', 'Skills &')}&nbsp;</span></span><br /><span className="w-mask"><span className="sk-h w-in accent-serif">{t('maîtrise', 'mastery')}</span></span>
+      </h2>
+      <div className="flex flex-wrap gap-2 mb-10">
+        {cats.map((c, i) => (
+          <button key={c.id} onClick={() => setTab(i)} className={`px-5 py-3 rounded-full text-sm font-semibold border transition-colors ${i === tab ? 'bg-gold text-bg border-gold' : 'border-line hover:border-gold'}`}>{c.label}</button>
+        ))}
+      </div>
+      <div className="grid md:grid-cols-2 gap-4">
+        {cat.skills.map((s) => (
+          <div key={s.n} className="sk-card rounded-3xl border border-line bg-bg2/50 p-6 hover:border-gold/60 transition-colors">
+            <div className="flex items-start justify-between gap-4">
+              <h3 className="font-display font-bold text-xl sm:text-2xl leading-tight">{s.n}</h3>
+              <span className="font-mono text-xs px-2.5 py-1 rounded-full border border-line text-gold whitespace-nowrap">{s.lvl}</span>
+            </div>
+            <p className="text-sm text-muted mt-2 leading-relaxed">{s.d}</p>
+            <div className="mt-5 flex items-center gap-3">
+              <div className="flex-1 h-2 rounded-full bg-line overflow-hidden"><div className="sk-bar h-full rounded-full origin-left" style={{ width: `${s.pct}%`, background: `linear-gradient(90deg, #1a82ff, ${s.color === '#000000' ? '#ffc933' : s.color})` }} /></div>
+              <span className="font-mono text-xs w-10 text-right">{s.pct}%</span>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-2">{s.tags.map((tg: string) => <span key={tg} className="px-3 py-1 rounded-full border border-line text-[11px] font-mono">{tg}</span>)}</div>
+          </div>
+        ))}
+      </div>
     </section>
   )
 }

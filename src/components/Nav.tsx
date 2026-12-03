@@ -15,10 +15,12 @@ export default function Nav() {
   const loc = useLocation()
 
   const links = [
+    { id: 'about', label: t('À propos', 'About'), to: '/#about' },
     { id: 'services', label: t('Services', 'Services'), to: '/#services' },
     { id: 'projets', label: t('Projets', 'Projects'), to: '/projets' },
     { id: 'skills', label: t('Compétences', 'Skills'), to: '/#skills' },
     { id: 'journey', label: t('Parcours', 'Journey'), to: '/#journey' },
+    { id: 'galerie', label: t('Galerie', 'Gallery'), to: '/#galerie' },
     { id: 'contact', label: 'Contact', to: '/contact' },
   ]
 
@@ -76,7 +78,7 @@ export default function Nav() {
         <div className="absolute inset-0 grid-bg opacity-60" />
         <nav className="relative flex flex-col gap-1">
           {links.map((l, i) => (
-            <a key={l.id} href={l.to} onClick={go(l.to, l.id)} className="group flex items-baseline gap-4 font-display font-bold text-[clamp(40px,10vw,110px)] leading-[1.02] tracking-tight">
+            <a key={l.id} href={l.to} onClick={go(l.to, l.id)} className="group flex items-baseline gap-4 font-display font-bold text-[clamp(34px,8vw,84px)] leading-[1.02] tracking-tight">
               <span className="font-mono text-xs text-gold">0{i + 1}</span>
               <span className="w-mask"><span className="mn-w w-in"><span className="inline-block group-hover:text-gold group-hover:translate-x-3 transition-all duration-300">{l.label}</span></span></span>
             </a>

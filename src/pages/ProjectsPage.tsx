@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { gsap, prefersReduced } from '../lib/motion'
 import { fetchProjects, Project } from '../lib/supabase'
 import { useLanguage } from '../context/LanguageContext'
+import MotionDesign from '../components/MotionDesign'
 import Seo from '../components/Seo'
 import { PAGE_SEO } from '../seoRoutes'
 
@@ -38,6 +39,7 @@ export default function ProjectsPage() {
         </Link>
       ))}
       <div className="border-t border-line" />
+      <div className="-mx-5 sm:-mx-10 mt-10"><MotionDesign /></div>
     </div>
   )
 }

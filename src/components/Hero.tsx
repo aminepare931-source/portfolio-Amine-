@@ -45,8 +45,10 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="absolute inset-0 grid-bg" />
       <div className="h-glow absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[85vmin] h-[85vmin] rounded-full" style={{ background: 'radial-gradient(circle, rgba(26,130,255,.55), rgba(0,104,232,.15) 55%, transparent 70%)' }} />
 
-      <div className="h-av absolute right-[-8%] sm:right-[6%] bottom-0 w-[58vw] sm:w-[44vw] max-w-[760px] z-10 opacity-95">
-        <div className="h-av-in"><img src="/assets/avatar/wave.webp" alt="Amine, avatar 2D" className="w-full select-none" draggable={false} /></div>
+      <div className="h-av absolute right-[-6%] sm:right-[4%] -bottom-[6vw] sm:bottom-0 w-[56vw] sm:w-[38vw] max-w-[640px] z-10">
+        <div className="h-av-in relative"><img src="/assets/hero-cutout.png" alt="Mouhamed Amine Paré" className="w-full select-none" draggable={false} style={{ maskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 82%, transparent 100%)' }} />
+          <img src="/assets/avatar/wave.webp" alt="Amine, avatar 2D" className="floaty absolute -left-[16%] sm:-left-[22%] bottom-[6%] w-[34%] drop-shadow-[0_12px_30px_rgba(0,0,0,.5)]" draggable={false} />
+        </div>
       </div>
       {CHIPS.map((c) => (
         <div key={c.l} className={`h-chip absolute ${c.c} z-20 hidden sm:block`}>
@@ -54,7 +56,7 @@ export default function Hero({ ready }: { ready: boolean }) {
         </div>
       ))}
 
-      <div className="h-title relative z-20 px-5 sm:px-10 pt-28 pb-[34vw] sm:pb-0">
+      <div className="h-title relative z-20 px-5 sm:px-10 pt-28 pb-[44vw] sm:pb-0">
         <div className="h-fade font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gold mb-4 flex items-center gap-3">
           <span className="relative flex w-2 h-2"><i className="pulse-ring absolute inset-0 rounded-full bg-gold" /><i className="relative w-2 h-2 rounded-full bg-gold" /></span>
           {t('Développeur Full-Stack · Bobo-Dioulasso, Burkina Faso', 'Full-Stack Developer · Bobo-Dioulasso, Burkina Faso')}

@@ -14,17 +14,15 @@ export default function Manifesto() {
     if (prefersReduced()) return
     const ctx = gsap.context(() => {
       gsap.fromTo('.mf-w', { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top 70%', end: 'bottom 70%', scrub: 0.6 } })
-      gsap.from('.mf-av', { yPercent: 30, rotate: -8, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top bottom', end: 'bottom top', scrub: true } })
     }, root)
     return () => ctx.revert()
   }, [text])
   return (
-    <section ref={root} id="about" className="relative px-5 sm:px-10 py-32 sm:py-48 max-w-[1400px] mx-auto">
+    <section ref={root} id="about" className="relative px-5 sm:px-10 py-28 sm:py-40 max-w-[1400px] mx-auto">
       <div className="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-8">— {t('À propos', 'About')}</div>
       <p className="font-display font-semibold text-[clamp(30px,5.6vw,82px)] leading-[1.08] tracking-tight">
         {words.map((w, i) => <span key={i} className="mf-w inline-block mr-[0.28em]">{w}</span>)}
       </p>
-      <img src="/assets/avatar/idea.webp" alt="" className="mf-av hidden md:block absolute right-6 -bottom-10 w-56 lg:w-72 opacity-95" />
     </section>
   )
 }
