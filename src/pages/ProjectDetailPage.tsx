@@ -1,200 +1,66 @@
-import { useEffect, useState } from 'react'
-import Seo from '../components/Seo'
-import { useParams, Link } from 'react-router-dom'
-import { motion } from 'framer-motion'
-import { ArrowLeft, ExternalLink, CheckCircle, Cpu, BarChart3, Sparkles, Zap } from 'lucide-react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { gsap, prefersReduced } from '../lib/motion'
 import { fetchProjects, Project } from '../lib/supabase'
+import { FEATURED_PROJECTS } from '../data/projectsData'
 import { useLanguage } from '../context/LanguageContext'
-import ProjectIcon from '../components/icons/ProjectIcon'
-
-function statusMeta(status: Project['status'] | undefined, t: (fr: string, en: string) => string) {
-  switch (status) {
-    case 'in_progress': return { label: t('En cours', 'In progress'), dot: '#eab308' }
-    case 'paused': return { label: t('En pause', 'Paused'), dot: '#f97316' }
-    case 'done': return { label: t('Terminé', 'Done'), dot: '#64748b' }
-    case 'deployed':
-    default: return { label: t('Déployé', 'Deployed'), dot: '#22c55e' }
-  }
-}
+import Magnetic from '../components/motion/Magnetic'
+import Seo from '../components/Seo'
 
 export default function ProjectDetailPage() {
-  const { id } = useParams<{ id: string }>()
+  const { id } = useParams()
   const { t } = useLanguage()
-  const [project, setProject] = useState<Project | null | undefined>(undefined)
+  const root = useRef<HTMLDivElement>(null)
+  const [all, setAll] = useState<Project[]>(FEATURED_PROJECTS as unknown as Project[])
+  useEffect(() => { fetchProjects().then(setAll) }, [])
+  const i = all.findIndex((p) => p.id === id)
+  const p = all[i]
+  const next = all[(i + 1) % all.length]
 
-  useEffect(() => {
-    fetchProjects().then((data) => {
-      setProject(data.find((p) => String(p.id) === String(id)) || null)
-    })
-  }, [id])
+  useLayoutEffect(() => {
+    if (prefersReduced() || !p) return
+    const ctx = gsap.context(() => {
+      gsap.from('.pd-w', { yPercent: 115, stagger: 0.1, duration: 1, ease: 'power4.out' })
+      gsap.from('.pd-f', { y: 30, opacity: 0, stagger: 0.08, duration: 0.7, delay: 0.5 })
+      gsap.utils.toArray<HTMLElement>('.pd-r').forEach((r) => gsap.from(r, { y: 50, opacity: 0, duration: 0.8, scrollTrigger: { trigger: r, start: 'top 88%' } }))
+    }, root)
+    return () => ctx.revert()
+  }, [p?.id])
 
-  if (project === undefined) {
-    return (
-      <div className="pt-28 md:pt-36 px-4 sm:px-6 max-w-[1100px] mx-auto">
-        <div className="aspect-video rounded-3xl bg-surface border border-stroke shimmer relative overflow-hidden" />
-      </div>
-    )
-  }
-
-  if (project === null) {
-    return (
-      <div className="pt-28 md:pt-36 min-h-[50vh] flex items-center justify-center px-6 text-center">
-        <div>
-          <p className="text-muted mb-6">{t('Projet introuvable.', 'Project not found.')}</p>
-          <Link to="/projets" className="inline-flex items-center gap-2 text-clay font-medium">
-            <ArrowLeft size={16} /> {t('Retour aux projets', 'Back to projects')}
-          </Link>
-        </div>
-      </div>
-    )
-  }
-
-  const status = statusMeta(project.status, t)
+  if (!p) return <div className="min-h-screen flex flex-col items-center justify-center gap-4"><div className="font-display text-5xl font-bold">404</div><Link to="/projets" className="text-gold">← {t('Retour aux projets', 'Back to projects')}</Link></div>
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4 }}
-      className="pt-28 md:pt-36 pb-20 px-4 sm:px-6 max-w-[1100px] mx-auto"
-    >
-      <Seo path={`/projets/${project.id}`} title={`${project.name} — projet de Mouhamed Amine Paré`} description={(project.tagline ? project.tagline + ' ' : '') + project.description} />
-      <Link
-        to="/projets"
-        className="inline-flex items-center gap-2 text-xs sm:text-sm text-muted hover:text-slate-900 transition-colors mb-6"
-      >
-        <ArrowLeft size={16} /> {t('Retour aux projets', 'Back to projects')}
-      </Link>
-
-      {/* Screenshot — full, uncropped */}
-      <div className="w-full rounded-3xl overflow-hidden border border-stroke bg-surface mb-8">
-        {project.img ? (
-          <img
-            src={project.img}
-            alt={project.name}
-            className="w-full max-h-[75vh] object-contain mx-auto"
-          />
-        ) : (
-          <div
-            className="w-full aspect-[16/9] flex flex-col items-center justify-center p-6 text-center"
-            style={{ background: `linear-gradient(135deg, #f8fafc 0%, ${project.color || '#3B82F6'}33 100%)` }}
-          >
-            <ProjectIcon project={project} size={60} className="mb-3 text-clay" />
-            <span className="font-display text-3xl text-slate-900">{project.name}</span>
-          </div>
-        )}
-      </div>
-
-      {/* Title & meta */}
-      <div className="mb-8">
-        <div className="flex flex-wrap items-center gap-2 mb-3">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wide px-2.5 py-1 rounded-full border border-stroke">
-            <span className="w-1.5 h-1.5 rounded-full" style={{ background: status.dot }} />
-            {status.label}
-          </span>
-          {(project.tags || []).map((tag) => (
-            <span key={tag} className="text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full bg-slate-900/5 text-slate-900/70">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        <h1 className="font-display text-3xl sm:text-4xl md:text-5xl text-slate-900">
-          {project.name}
+    <div ref={root} className="min-h-screen pb-20">
+      <Seo path={`/projets/${p.id}`} title={`${p.name} — Amine.Dev`} description={p.tagline || p.description} />
+      <div className="relative px-5 sm:px-10 pt-36 pb-16 overflow-hidden" style={{ background: `radial-gradient(ellipse 70% 80% at 80% 0%, ${p.color || '#1a82ff'}55, transparent 70%)` }}>
+        <Link to="/projets" className="pd-f font-mono text-xs text-gold tracking-widest">← {t('PROJETS', 'PROJECTS')}</Link>
+        <h1 className="mt-6 font-display font-bold tracking-[-0.05em] leading-[0.88] text-[clamp(56px,15vw,240px)] max-w-[1400px]">
+          {p.name.split(' ').map((w, k) => <span key={k} className="w-mask"><span className="pd-w w-in">{w}&nbsp;</span></span>)}
         </h1>
-        {project.tagline && project.tagline !== project.description && (
-          <p className="text-base sm:text-lg text-clay font-medium mt-2">
-            {project.tagline}
-          </p>
-        )}
+        <p className="pd-f mt-8 max-w-2xl text-xl sm:text-2xl text-ink/90 leading-snug">{p.tagline || p.description}</p>
+        <div className="pd-f mt-8 flex flex-wrap gap-2">{p.tags.map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
+        {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
       </div>
 
-      {/* Key Metrics */}
-      {project.metrics && project.metrics.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
-          {project.metrics.map((m, idx) => (
-            <div key={idx} className="bg-surface border border-stroke p-4 rounded-xl">
-              <div className="flex items-center gap-1.5 text-xs text-muted mb-1">
-                <BarChart3 size={14} className="text-clay" /> {m.label}
-              </div>
-              <div className="font-display text-xl sm:text-2xl text-slate-900">{m.value}</div>
-            </div>
-          ))}
-        </div>
-      )}
-
-      {/* Description */}
-      <div className="mb-8">
-        <h2 className="text-xs font-mono uppercase tracking-widest text-clay font-bold mb-3">
-          {t('Présentation détaillée', 'Detailed overview')}
-        </h2>
-        <p className="text-sm sm:text-base text-muted leading-relaxed whitespace-pre-line">
-          {project.fullDescription || project.description}
-        </p>
+      <div className="px-5 sm:px-10 max-w-[1200px] mx-auto">
+        {p.fullDescription && <p className="pd-r text-lg sm:text-2xl leading-relaxed text-ink/85 py-16 border-b border-line">{p.fullDescription}</p>}
+        {!!p.metrics?.length && <div className="pd-r grid grid-cols-2 md:grid-cols-3 gap-4 py-14 border-b border-line">
+          {p.metrics.map((m) => <div key={m.label}><div className="font-display font-bold text-4xl sm:text-5xl text-gold tracking-tight">{m.value}</div><div className="text-sm text-muted mt-2">{m.label}</div></div>)}
+        </div>}
+        {!!p.keyFeatures?.length && <div className="py-14 border-b border-line">
+          <h2 className="pd-r font-display font-bold text-4xl mb-8">{t('Fonctionnalités clés', 'Key features')}</h2>
+          {p.keyFeatures.map((f, k) => <div key={k} className="pd-r flex gap-5 py-4 border-t border-line text-lg"><span className="font-mono text-gold text-sm pt-1">{String(k + 1).padStart(2, '0')}</span>{f}</div>)}
+        </div>}
+        {!!p.architecture?.length && <div className="pd-r py-14">
+          <h2 className="font-display font-bold text-4xl mb-6">Architecture</h2>
+          <div className="flex flex-wrap gap-3">{p.architecture.map((a) => <span key={a} className="px-4 py-2.5 rounded-2xl border border-line bg-bg2 font-mono text-sm">{a}</span>)}</div>
+        </div>}
       </div>
 
-      {/* Features */}
-      {project.keyFeatures && project.keyFeatures.length > 0 && (
-        <div className="mb-8">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-clay font-bold mb-3 flex items-center gap-2">
-            <Sparkles size={14} /> {t('Fonctionnalités majeures', 'Key features')}
-          </h2>
-          <div className="grid sm:grid-cols-2 gap-2.5">
-            {project.keyFeatures.map((feat, idx) => (
-              <div key={idx} className="flex items-start gap-2.5 text-sm text-slate-900/90 bg-surface/40 p-3 rounded-xl border border-slate-900/5">
-                <CheckCircle size={15} className="text-emerald-400 shrink-0 mt-0.5" />
-                <span>{feat}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* Architecture */}
-      {project.architecture && project.architecture.length > 0 && (
-        <div className="mb-10">
-          <h2 className="text-xs font-mono uppercase tracking-widest text-clay font-bold mb-3 flex items-center gap-2">
-            <Cpu size={14} /> {t('Stack Technique & Architecture', 'Tech stack & architecture')}
-          </h2>
-          <div className="flex flex-wrap gap-2">
-            {project.architecture.map((arch, idx) => (
-              <span key={idx} className="text-xs font-mono bg-surface border border-stroke px-3 py-1.5 rounded-lg text-slate-900/80">
-                <Zap size={14} className="inline mr-1.5 -mt-0.5 text-[#3B82F6]" />{arch}
-              </span>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* CTA */}
-      <div className="pt-6 border-t border-stroke flex flex-wrap items-center justify-between gap-4">
-        <Link
-          to="/projets"
-          className="text-xs sm:text-sm text-muted hover:text-slate-900 transition-colors inline-flex items-center gap-2"
-        >
-          <ArrowLeft size={14} /> {t('Tous les projets', 'All projects')}
-        </Link>
-
-        {project.url ? (
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-[#3B82F6] text-black font-medium px-6 py-3 rounded-full hover:scale-105 transition-transform text-sm"
-          >
-            {t('Visiter la plateforme live', 'Visit live platform')} <ExternalLink size={16} />
-          </a>
-        ) : (
-          <a
-            href={`https://wa.me/22654412618?text=Bonjour%20Amine,%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20projet%20${encodeURIComponent(project.name)}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-clay text-black font-medium px-6 py-3 rounded-full hover:scale-105 transition-transform text-sm"
-          >
-            {t('Demander une démo', 'Request a demo')} <ExternalLink size={16} />
-          </a>
-        )}
-      </div>
-    </motion.div>
+      {next && next.id !== p.id && <Link to={`/projets/${next.id}`} className="block mt-10 px-5 sm:px-10 py-16 border-t border-line group">
+        <div className="font-mono text-xs text-gold tracking-widest mb-3">{t('PROJET SUIVANT', 'NEXT PROJECT')}</div>
+        <div className="font-display font-bold tracking-tighter text-[clamp(40px,10vw,150px)] leading-none group-hover:translate-x-6 transition-transform duration-500">{next.name} →</div>
+      </Link>}
+    </div>
   )
 }

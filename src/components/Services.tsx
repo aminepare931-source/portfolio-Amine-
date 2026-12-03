@@ -1,0 +1,71 @@
+import { useLayoutEffect, useRef } from 'react'
+import { gsap, prefersReduced } from '../lib/motion'
+import { useLanguage } from '../context/LanguageContext'
+import Magnetic from './motion/Magnetic'
+
+const DIGITAL = 'https://amine-digital-services.vercel.app'
+
+export default function Services() {
+  const { t } = useLanguage()
+  const root = useRef<HTMLElement>(null)
+  const track = useRef<HTMLDivElement>(null)
+
+  const S = [
+    [t('Sites web & vitrines', 'Websites'), t('Un site rapide, beau et trouvable sur Google.', 'A fast, beautiful site people can find on Google.')],
+    [t('E-commerce', 'E-commerce'), t('Boutique en ligne avec paiement Mobile Money.', 'Online shop with Mobile Money payment.')],
+    [t('Applications web & mobiles', 'Web & mobile apps'), t('Du besoin à l’application, de bout en bout.', 'From need to app, end to end.')],
+    [t('Community management', 'Community management'), t('Vos réseaux animés, régulièrement, avec du contenu.', 'Your social media, active and consistent.')],
+    [t('Design graphique', 'Graphic design'), t('Logos, affiches, publications qui se remarquent.', 'Logos, posters and posts that stand out.')],
+    [t('Marketing digital', 'Digital marketing'), t('Faire connaître votre activité en ligne.', 'Get your business known online.')],
+    [t('Chatbots & IA', 'Chatbots & AI'), t('Réponses automatiques 24h/24 sur WhatsApp.', 'Automatic answers 24/7 on WhatsApp.')],
+    [t('Digitalisation', 'Digitalisation'), t('Passer votre entreprise au numérique.', 'Take your business digital.')],
+    [t('Suivi d’entreprise', 'Business tracking'), t('Stocks, ventes, clients : tout suivi clairement.', 'Stock, sales, clients: all tracked clearly.')],
+    [t('Conseil digital', 'Digital consulting'), t('Les bons outils, sans dépenses inutiles.', 'The right tools, no wasted spend.')],
+    [t('Formation', 'Training'), t('Apprendre le digital et le code, pas à pas.', 'Learn digital skills and code, step by step.')],
+    [t('Cybersécurité', 'Cybersecurity'), t('Audit et sécurisation de vos applications.', 'Audit and hardening of your apps.')],
+  ]
+
+  useLayoutEffect(() => {
+    if (prefersReduced()) return
+    const ctx = gsap.context(() => {
+      const dist = () => track.current!.scrollWidth - window.innerWidth + 40
+      gsap.to(track.current, {
+        x: () => -dist(), ease: 'none',
+        scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.8, invalidateOnRefresh: true, anticipatePin: 1 },
+      })
+      gsap.to('.sv-bar', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: () => '+=' + dist(), scrub: true } })
+      gsap.utils.toArray<HTMLElement>('.sv-card').forEach((c) => {
+        gsap.from(c.querySelector('.sv-num'), { yPercent: 40, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: undefined, start: 'left 100%', horizontal: true } as any })
+      })
+    }, root)
+    return () => ctx.revert()
+  }, [])
+
+  return (
+    <section ref={root} id="services" className="relative h-[100svh] overflow-hidden flex flex-col justify-center">
+      <div className="px-5 sm:px-10 mb-8 sm:mb-12 flex items-end justify-between gap-6">
+        <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)]">
+          {t('Ce que je', 'What I')}<br /><span className="accent-serif">{t('construis', 'build')}</span>
+        </h2>
+        <p className="hidden md:block max-w-xs text-sm text-muted">{t('Les services de AMINE DIGITAL, mon entreprise. Faites défiler →', 'Services from AMINE DIGITAL, my company. Keep scrolling →')}</p>
+      </div>
+      <div ref={track} className="flex gap-4 sm:gap-6 pl-5 sm:pl-10 pr-10 will-change-transform">
+        {S.map(([title, desc], i) => (
+          <article key={i} className="sv-card shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] h-[46vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, rgba(26,130,255,.18), rgba(10,20,50,.9))' }}>
+            <div className="sv-num font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>
+            <div>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight mb-2 group-hover:text-gold transition-colors">{title}</h3>
+              <p className="text-sm sm:text-base text-muted leading-relaxed">{desc}</p>
+            </div>
+            <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-blue/20 blur-3xl group-hover:bg-gold/30 transition-colors duration-700" />
+          </article>
+        ))}
+        <a href={DIGITAL} target="_blank" rel="noreferrer" className="shrink-0 w-[78vw] sm:w-[30vw] h-[46vh] sm:h-[52vh] rounded-[28px] bg-gold text-bg p-8 flex flex-col justify-between">
+          <span className="font-mono text-xs tracking-widest">AMINE DIGITAL</span>
+          <span className="font-display font-bold text-4xl sm:text-5xl leading-none">{t('Voir tous les services', 'See all services')} ↗</span>
+        </a>
+      </div>
+      <div className="absolute bottom-6 left-5 right-5 sm:left-10 sm:right-10 h-[2px] bg-line"><div className="sv-bar h-full bg-gold origin-left" style={{ transform: 'scaleX(0)' }} /></div>
+    </section>
+  )
+}

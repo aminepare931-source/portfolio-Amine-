@@ -1,124 +1,79 @@
-import { motion } from 'framer-motion'
+import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ArrowDown, MoreHorizontal } from 'lucide-react'
-import { SiReact, SiTypescript, SiNodedotjs } from 'react-icons/si'
-import HeroPhotoDark from './HeroPhotoDark'
-import HeroDesktop from './HeroDesktop'
-import PythonLogo from './icons/PythonLogo'
-import { playClickSound } from '../lib/sound'
+import { gsap, prefersReduced } from '../lib/motion'
 import { useLanguage } from '../context/LanguageContext'
+import Magnetic from './motion/Magnetic'
 
-export default function Hero() {
+const CHIPS = [
+  { l: 'React', c: 'top-[18%] left-[4%]', d: 0 },
+  { l: 'Supabase', c: 'top-[34%] right-[3%]', d: 1.2 },
+  { l: 'IA · Gemini', c: 'bottom-[30%] left-[6%]', d: 0.6 },
+  { l: 'Mobile Money', c: 'top-[12%] right-[22%]', d: 1.8 },
+]
+
+export default function Hero({ ready }: { ready: boolean }) {
   const { t } = useLanguage()
+  const root = useRef<HTMLElement>(null)
 
-  function scrollToNext() {
-    const el = document.getElementById('hero')
-    const next = el?.nextElementSibling
-    next?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-  }
+  useLayoutEffect(() => {
+    if (prefersReduced()) return
+    const ctx = gsap.context(() => {
+      const tl = gsap.timeline({ paused: true, delay: 0.1 })
+      tl.from('.h-w', { yPercent: 115, stagger: 0.1, duration: 1.1, ease: 'power4.out' })
+        .from('.h-av', { y: 120, opacity: 0, scale: 0.85, duration: 1.1, ease: 'back.out(1.4)' }, 0.2)
+        .from('.h-chip', { scale: 0, opacity: 0, stagger: 0.12, duration: 0.6, ease: 'back.out(2)' }, 0.8)
+        .from('.h-fade', { y: 24, opacity: 0, stagger: 0.1, duration: 0.7 }, 0.7)
+      ;(root.current as any).__tl = tl
+      gsap.to('.h-title', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to('.h-av', { yPercent: 12, rotate: 4, scale: 1.08, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      gsap.to('.h-glow', { scale: 1.6, opacity: 0.2, ease: 'none', scrollTrigger: { trigger: root.current, start: 'top top', end: 'bottom top', scrub: true } })
+      const mv = (e: MouseEvent) => {
+        const x = (e.clientX / window.innerWidth - 0.5), y = (e.clientY / window.innerHeight - 0.5)
+        gsap.to('.h-av-in', { x: x * 24, y: y * 16, duration: 0.8 })
+        gsap.to('.h-chip-in', { x: x * -36, y: y * -24, duration: 1 })
+      }
+      window.addEventListener('mousemove', mv)
+      return () => window.removeEventListener('mousemove', mv)
+    }, root)
+    return () => ctx.revert()
+  }, [])
+
+  useLayoutEffect(() => { if (ready) (root.current as any)?.__tl?.play() }, [ready])
 
   return (
-    <section
-      id="hero"
-      className="relative min-h-screen bg-[#02030a] text-white p-3 sm:p-5 lg:p-6 flex items-center justify-center"
-    >
-      <div className="relative w-full lg:min-h-[600px] rounded-[28px] sm:rounded-[32px] overflow-hidden border border-white/10 shadow-[0_30px_80px_rgba(0,0,0,0.55)] bg-[#05070d]">
-        {/* MOBILE / TABLET — compact, photo-on-top composition (unchanged below lg) */}
-        <div className="grid lg:hidden">
-          <div className="relative z-10 flex flex-col justify-center order-2 px-5 sm:px-10 pt-6 pb-10">
-            {/* Headline */}
-            <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.1 }}
-              className="font-display font-bold text-4xl sm:text-5xl leading-[1.05] tracking-tight mb-4 sm:mb-5"
-            >
-              Mouhamed <br />
-              Amine <span className="text-[#3B82F6]">Paré.</span>
-            </motion.h1>
+    <section ref={root} id="top" className="relative min-h-[100svh] overflow-hidden flex flex-col justify-end pb-8 sm:pb-12">
+      <div className="absolute inset-0 grid-bg" />
+      <div className="h-glow absolute left-1/2 top-[38%] -translate-x-1/2 -translate-y-1/2 w-[85vmin] h-[85vmin] rounded-full" style={{ background: 'radial-gradient(circle, rgba(26,130,255,.55), rgba(0,104,232,.15) 55%, transparent 70%)' }} />
 
-            {/* Tagline */}
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.25 }}
-              className="text-sm sm:text-base text-white/60 max-w-sm mb-7 sm:mb-9 leading-relaxed"
-            >
-              {t(
-                'Je crée des solutions web modernes et performantes pour transformer des idées en produits concrets.',
-                'I build modern, high-performance web solutions that turn ideas into real products.'
-              )}
-            </motion.p>
-
-            {/* CTA row */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.35 }}
-              className="flex items-center gap-4 mb-9 sm:mb-12"
-            >
-              <Link
-                to="/projets"
-                onClick={playClickSound}
-                className="group inline-flex items-center gap-2.5 rounded-full bg-gradient-to-r from-[#3B82F6] to-[#60A5FA] text-white font-bold px-6 py-3.5 text-sm shadow-[0_10px_25px_rgba(59,130,246,0.35)] hover:shadow-[0_15px_35px_rgba(59,130,246,0.55)] hover:scale-105 transition-all duration-300"
-              >
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
-                <span>{t('Voir mes projets', 'See my projects')}</span>
-              </Link>
-
-              <button
-                onClick={scrollToNext}
-                aria-label={t('Défiler', 'Scroll down')}
-                className="group flex items-center gap-2.5 text-white/50 hover:text-white transition-colors"
-              >
-                <span className="flex items-center justify-center w-11 h-11 rounded-full border border-white/15 group-hover:border-white/40 transition-colors">
-                  <ArrowDown size={16} className="animate-bounce" />
-                </span>
-                <span className="text-[10px] font-mono uppercase tracking-[0.2em] hidden sm:inline">
-                  {t('Scroll', 'Scroll')}
-                </span>
-              </button>
-            </motion.div>
-
-            {/* Tech icon row */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="flex items-center gap-2.5"
-            >
-              {[
-                { Icon: SiReact, bg: '#0b1324', iconColor: '#61DAFB', border: 'border-[#61DAFB]/30' },
-                { Icon: SiTypescript, bg: '#2563eb', iconColor: '#ffffff', border: 'border-white/10' },
-                { Icon: SiNodedotjs, bg: '#0b1324', iconColor: '#4ADE80', border: 'border-[#4ADE80]/30' },
-                { Icon: null, bg: '#0b1324', iconColor: undefined, border: 'border-white/10' },
-              ].map(({ Icon, bg, iconColor, border }, i) => (
-                <span
-                  key={i}
-                  className={`flex items-center justify-center w-10 h-10 rounded-xl border ${border} shadow-lg hover:scale-105 transition-transform`}
-                  style={{ backgroundColor: bg }}
-                >
-                  {Icon ? <Icon size={16} color={iconColor} /> : <PythonLogo size={18} />}
-                </span>
-              ))}
-              <Link
-                to="/competences"
-                onClick={playClickSound}
-                className="flex items-center justify-center w-10 h-10 rounded-xl bg-white/5 border border-white/10 hover:border-[#3B82F6]/50 transition-colors text-white/60 hover:text-white"
-                aria-label={t('Voir toutes les compétences', 'See all skills')}
-              >
-                <MoreHorizontal size={16} />
-              </Link>
-            </motion.div>
-          </div>
-
-          <div className="relative order-1 aspect-[4/5] sm:aspect-[16/11]">
-            <HeroPhotoDark />
-          </div>
+      <div className="h-av absolute right-[-8%] sm:right-[6%] bottom-0 w-[58vw] sm:w-[44vw] max-w-[760px] z-10 opacity-95">
+        <div className="h-av-in"><img src="/assets/avatar/wave.webp" alt="Amine, avatar 2D" className="w-full select-none" draggable={false} /></div>
+      </div>
+      {CHIPS.map((c) => (
+        <div key={c.l} className={`h-chip absolute ${c.c} z-20 hidden sm:block`}>
+          <div className="h-chip-in"><div className="floaty font-mono text-xs px-3.5 py-2 rounded-full border border-line bg-bg/70 backdrop-blur text-ink" style={{ animationDelay: `${c.d}s` }}>{c.l}</div></div>
         </div>
+      ))}
 
-        {/* DESKTOP — symmetric text / centered photo / 3D animation composition */}
-        <HeroDesktop />
+      <div className="h-title relative z-20 px-5 sm:px-10 pt-28 pb-[34vw] sm:pb-0">
+        <div className="h-fade font-mono text-[11px] sm:text-xs tracking-[0.25em] uppercase text-gold mb-4 flex items-center gap-3">
+          <span className="relative flex w-2 h-2"><i className="pulse-ring absolute inset-0 rounded-full bg-gold" /><i className="relative w-2 h-2 rounded-full bg-gold" /></span>
+          {t('Développeur Full-Stack · Bobo-Dioulasso, Burkina Faso', 'Full-Stack Developer · Bobo-Dioulasso, Burkina Faso')}
+        </div>
+        <h1 className="font-display font-bold leading-[0.82] tracking-[-0.05em] text-[clamp(78px,24vw,360px)]" aria-label="Amine Paré">
+          <span className="w-mask block"><span className="h-w w-in">AMINE</span></span>
+          <span className="w-mask block"><span className="h-w w-in outline-text">PARÉ<span className="text-gold" style={{ WebkitTextStroke: 0 }}>.</span></span></span>
+        </h1>
+        <div className="h-fade mt-6 max-w-md text-base sm:text-lg text-muted leading-relaxed">
+          {t('Sites web, applications, IA et automatisation — pensés pour l’Afrique, payés en Mobile Money.', 'Websites, apps, AI and automation — built for Africa, paid with Mobile Money.')}
+        </div>
+        <div className="h-fade mt-7 flex flex-wrap gap-3 items-center">
+          <Magnetic><Link to="/projets" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t('Voir mes projets', 'See my work')} →</Link></Magnetic>
+          <Magnetic><Link to="/contact" className="inline-flex px-7 py-4 rounded-full border border-line text-ink font-semibold text-sm backdrop-blur hover:border-gold transition-colors">{t('Me contacter', 'Contact me')}</Link></Magnetic>
+        </div>
+      </div>
+
+      <div className="h-fade absolute bottom-6 right-5 sm:right-10 z-20 hidden sm:flex items-center gap-3 font-mono text-[11px] tracking-widest text-muted">
+        SCROLL <span className="block w-px h-12 bg-line overflow-hidden"><i className="block w-full h-1/2 bg-gold animate-[floaty_1.6s_ease-in-out_infinite]" /></span>
       </div>
     </section>
   )

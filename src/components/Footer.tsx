@@ -1,63 +1,21 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Linkedin, Facebook, Mail, ArrowUp } from 'lucide-react'
-import { fetchSettings, DEFAULT_SETTINGS, SiteSettings } from '../lib/supabase'
-
-function TikTokIcon({ size = 16 }: { size?: number }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor">
-      <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
-    </svg>
-  )
-}
+import { lenis } from '../lib/motion'
+import { useLanguage } from '../context/LanguageContext'
 
 export default function Footer() {
-  const [settings, setSettings] = useState<SiteSettings>(DEFAULT_SETTINGS)
-
-  useEffect(() => {
-    fetchSettings().then(setSettings)
-  }, [])
-
-  const socials = [
-    settings.linkedin && { href: settings.linkedin, icon: <Linkedin size={15} />, label: 'LinkedIn' },
-    settings.tiktok && { href: settings.tiktok, icon: <TikTokIcon size={14} />, label: 'TikTok' },
-    settings.facebook && { href: settings.facebook, icon: <Facebook size={15} />, label: 'Facebook' },
-  ].filter(Boolean) as { href: string; icon: React.ReactNode; label: string }[]
-
+  const { t } = useLanguage()
+  const up = () => (lenis ? lenis.scrollTo(0, { duration: 1.6 }) : window.scrollTo({ top: 0, behavior: 'smooth' }))
   return (
-    <footer className="border-t border-stroke py-6 px-6 flex flex-col md:flex-row items-center justify-between gap-4 max-w-[1200px] mx-auto text-xs text-muted font-mono">
-      <span className="flex items-center gap-2.5">
-        <img
-          src="/assets/footer-avatar.jpg"
-          alt="Mouhamed Amine Paré"
-          className="w-7 h-7 rounded-full object-cover border border-stroke"
-        />
-        © 2025 Amine.Dev — Amine Paré, Bobo-Dioulasso, Burkina Faso
-      </span>
-
-      <div className="flex items-center gap-3">
-        {socials.map((s) => (
-          <a
-            key={s.label}
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            title={s.label}
-            className="w-8 h-8 rounded-full border border-stroke flex items-center justify-center text-slate-900/60 hover:text-clay hover:border-clay/40 transition-colors"
-          >
-            {s.icon}
-          </a>
-        ))}
-        <a
-          href={`mailto:${settings.email}`}
-          title="Email"
-          className="w-8 h-8 rounded-full border border-stroke flex items-center justify-center text-slate-900/60 hover:text-clay hover:border-clay/40 transition-colors"
-        >
-          <Mail size={15} />
-        </a>
+    <footer className="px-5 sm:px-10 py-8 bg-[#0068e8] text-white/80 text-sm">
+      <div className="max-w-[1400px] mx-auto flex flex-wrap items-center justify-between gap-4 border-t border-white/20 pt-6">
+        <div>© {new Date().getFullYear()} Mouhamed Amine Paré — Amine.Dev · Bobo-Dioulasso, Burkina Faso</div>
+        <nav className="flex gap-5 font-mono text-xs uppercase tracking-widest">
+          <Link to="/projets" className="hover:text-gold">{t('Projets', 'Projects')}</Link>
+          <a href="https://amine-digital-services.vercel.app" target="_blank" rel="noreferrer" className="hover:text-gold">Amine Digital</a>
+          <a href="https://github.com/aminepare931-source" target="_blank" rel="noreferrer" className="hover:text-gold">GitHub</a>
+          <button onClick={up} className="hover:text-gold">{t('Haut ↑', 'Top ↑')}</button>
+        </nav>
       </div>
-
-      <Link to="/" className="hover:text-clay transition-colors">Retour en haut <ArrowUp size={12} className="inline -mt-0.5" /></Link>
     </footer>
   )
 }
