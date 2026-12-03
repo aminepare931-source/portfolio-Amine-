@@ -50,16 +50,17 @@ export default function Services() {
         <p className="hidden md:block max-w-xs text-sm text-muted">{t('Les services de AMINE DIGITAL, mon entreprise. Faites défiler →', 'Services from AMINE DIGITAL, my company. Keep scrolling →')}</p>
       </div>
       <div ref={track} className="flex gap-4 sm:gap-6 pl-5 sm:pl-10 pr-10 will-change-transform">
-        {S.map(([title, desc], i) => (
+        {S.map(([title, desc], i) => { const IM: Record<number, string> = { 1: 'e-commerce', 3: 'community-management', 7: 'digitalisation', 8: 'suivi-entreprise', 9: 'conseil', 10: 'formation' }; return (
           <article key={i} className="sv-card shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] h-[46vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, rgba(26,130,255,.18), rgba(10,20,50,.9))' }}>
-            <div className="sv-num font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>
-            <div>
+            {IM[i] && <><img src={`/assets/services/${IM[i]}.jpg`} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700" /><div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" /></>}
+            <div className="sv-num relative font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>
+            <div className="relative">
               <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight mb-2 group-hover:text-gold transition-colors">{title}</h3>
               <p className="text-sm sm:text-base text-muted leading-relaxed">{desc}</p>
             </div>
             <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-blue/20 blur-3xl group-hover:bg-gold/30 transition-colors duration-700" />
           </article>
-        ))}
+        ) })}
         <a href={DIGITAL} target="_blank" rel="noreferrer" className="shrink-0 w-[78vw] sm:w-[30vw] h-[46vh] sm:h-[52vh] rounded-[28px] bg-gold text-bg p-8 flex flex-col justify-between">
           <span className="font-mono text-xs tracking-widest">AMINE DIGITAL</span>
           <span className="font-display font-bold text-4xl sm:text-5xl leading-none">{t('Voir tous les services', 'See all services')} ↗</span>
