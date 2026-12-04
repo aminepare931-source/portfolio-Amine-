@@ -70,7 +70,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           <span className="w-mask block"><span className="h-w w-in outline-text">PARÉ<span className="text-gold" style={{ WebkitTextStroke: 0 }}>.</span></span></span>
         </h1>
         <div className="h-fade mt-6 max-w-md text-base sm:text-lg text-muted leading-relaxed">
-          {t('Je fais des sites, des applis et des bots pour les gens et les entreprises d’ici. Et ça se paye en Mobile Money.', 'I build websites, apps and bots for people and businesses around me. And you can pay with Mobile Money.')}
+          {t('Je fais des sites, des applis et de l’IA pour les entreprises africaines. Et ça se paye en Mobile Money.', 'I build websites, apps and AI for African businesses. And you can pay with Mobile Money.')}
         </div>
         <div className="h-fade mt-7 flex flex-wrap gap-3 items-center">
           <Magnetic><Link to="/projets" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t('Voir mes projets', 'See my work')} →</Link></Magnetic>

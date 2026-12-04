@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { GraduationCap, Code2, ShieldCheck, Wallet, Bot, MapPin, Globe, Terminal } from 'lucide-react'
+import { GraduationCap, Code2, ShieldCheck, Wallet, Bot, MapPin, Globe, Terminal, Building2 } from 'lucide-react'
 import { gsap, prefersReduced } from '../lib/motion'
 import { FloatSymbols } from './SvgBits'
-const HI = [GraduationCap, Code2, ShieldCheck, Wallet, Bot, MapPin]
+const HI = [GraduationCap, Code2, ShieldCheck, Wallet, Bot, Building2, MapPin]
 const PI = [Globe, ShieldCheck, Terminal]
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
@@ -16,8 +16,9 @@ export default function AboutPhotos({ compact = false }: { compact?: boolean }) 
     t('Je code en TypeScript, Python, C/C++, PHP et Go', 'I code in TypeScript, Python, C/C++, PHP and Go'),
     t('Je teste la sécurité de mes applis (OWASP, APIs, JWT)', 'I test the security of my apps (OWASP, APIs, JWT)'),
     t('Je branche le Mobile Money : CinetPay, Orange, Moov', 'I plug in Mobile Money: CinetPay, Orange, Moov'),
-    t('Je fais des bots WhatsApp et de l’IA avec Gemini', 'I build WhatsApp bots and AI with Gemini'),
-    t('À Bobo-Dioulasso, et dispo à distance partout', 'Based in Bobo-Dioulasso, available remotely anywhere'),
+    t('Beaucoup d’IA : bots WhatsApp, Gemini, automatisation', 'A lot of AI: WhatsApp bots, Gemini, automation'),
+    t('Je dirige AMINE DIGITAL, mon entreprise de digitalisation', 'I run AMINE DIGITAL, my digitalisation company'),
+    t('À Bobo-Dioulasso, je travaille avec toute l’Afrique et à distance', 'Based in Bobo-Dioulasso, working across Africa and remotely'),
   ]
   const P = [
     [t('Beau et simple', 'Nice and simple'), t('Je veux que ce soit joli, mais surtout facile à utiliser.', 'I want it to look good, but above all to be easy to use.')],
@@ -51,10 +52,10 @@ export default function AboutPhotos({ compact = false }: { compact?: boolean }) 
       <div className="ab-txt">
         <div className="ab-t font-mono text-xs tracking-[0.25em] uppercase text-gold mb-5">— {t('Qui je suis', 'Who I am')}</div>
         <p className="ab-t font-display font-semibold text-2xl sm:text-4xl leading-tight tracking-tight">
-          {t('Je suis développeur autodidacte, à Bobo-Dioulasso.', 'I’m a self-taught developer from Bobo-Dioulasso.')}
+          {t('Je suis développeur autodidacte, et je dirige ma propre entreprise.', 'I’m a self-taught developer, and I run my own company.')}
         </p>
         <p className="ab-t mt-5 text-muted text-base sm:text-lg leading-relaxed">
-          {t('Ça fait environ 3 ans que je code. Avant, je faisais du graphisme et de la vente en ligne, puis je me suis mis au code et je ne me suis plus arrêté. Aujourd’hui je fais des sites, des applis, des paiements Mobile Money, de la sécurité et un peu d’IA.', 'I’ve been coding for about 3 years. Before that I did graphic design and online selling, then I got into code and never stopped. Today I build websites, apps, Mobile Money payments, security and a bit of AI.')}
+          {t('Ça fait environ 3 ans que je code. Avant, je faisais du graphisme et de la vente en ligne, puis je me suis mis au code et je ne me suis plus arrêté. Aujourd’hui je fais des sites, des applications et beaucoup d’IA. J’ai aussi créé AMINE DIGITAL, mon entreprise de digitalisation, et c’est moi qui la gère.', 'I’ve been coding for about 3 years. Before that I did graphic design and online selling, then I got into code and never stopped. Today I build websites, apps and a lot of AI. I also created AMINE DIGITAL, my digitalisation company, and I run it myself.')}
         </p>
         <ul className={`ab-hl mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-3 ${compact ? 'hidden sm:grid' : ''}`}>
           {H.map((h, i) => { const Ic = HI[i]; return <li key={h} className="ab-h flex gap-3 items-start text-sm text-ink/85"><Ic size={18} className="text-gold shrink-0 mt-0.5" />{h}</li> })}
