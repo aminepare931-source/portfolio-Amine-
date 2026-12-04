@@ -56,3 +56,19 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .ticker-track, .floaty, .noise::after { animation: none !important; }
 }
+
+/* Orbite des technologies autour de la photo */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes spin-rev { to { transform: rotate(-360deg); } }
+.orbit-spin { animation: spin 60s linear infinite; }
+.orb-in { animation: spin-rev 60s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .orbit-spin, .orb-in { animation: none; } }
+
+/* Soulignement dessiné par le scroll sous les mots en italique */
+.accent-serif { position: relative; display: inline-block; }
+.accent-serif::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -0.1em; height: 0.2em; transform-origin: left; pointer-events: none;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 8' preserveAspectRatio='none'><path d='M0 4 Q5 0 10 4 T20 4 T30 4 T40 4' fill='none' stroke='%23ffc933' stroke-width='1.6' stroke-linecap='round'/></svg>") repeat-x left center / 40px 100%;
+  animation: ul-draw linear both; animation-timeline: view(); animation-range: entry 10% cover 35%;
+}
+@keyframes ul-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }

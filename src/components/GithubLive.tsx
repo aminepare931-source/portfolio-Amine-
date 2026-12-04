@@ -21,14 +21,14 @@ export default function GithubLive() {
   }, [repos])
   if (err || (repos && !repos.length)) return null
   return (
-    <section ref={root} className="px-5 sm:px-10 py-20 max-w-[1400px] mx-auto">
+    <section ref={root} className="px-5 sm:px-10 py-10 sm:py-20 max-w-[1400px] mx-auto">
       <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
         <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(40px,7vw,100px)]">{t('Sur', 'On')} <span className="accent-serif">GitHub</span></h2>
         <a href={`https://github.com/${USER}`} target="_blank" rel="noreferrer" className="font-mono text-sm text-gold">@{USER} ↗</a>
       </div>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {(repos || []).map((r) => (
-          <a key={r.id} href={r.html_url} target="_blank" rel="noreferrer" className="gh-c group rounded-3xl border border-line bg-bg2/50 p-6 hover:border-gold/60 transition-colors flex flex-col justify-between min-h-[170px]">
+        {(repos || []).map((r, i) => (
+          <a key={r.id} href={r.html_url} target="_blank" rel="noreferrer" className={`gh-c group rounded-3xl border border-line bg-bg2/50 p-5 sm:p-6 hover:border-gold/60 transition-colors flex-col justify-between min-h-[120px] sm:min-h-[170px] ${i > 2 ? 'hidden sm:flex' : 'flex'}`}>
             <div><div className="font-display font-bold text-xl group-hover:text-gold transition-colors">{r.name}</div><p className="text-sm text-muted mt-2 line-clamp-2">{r.description || t('Pas de description', 'No description')}</p></div>
             <div className="flex items-center gap-4 mt-5 font-mono text-xs text-muted">
               {r.language && <span className="flex items-center gap-1.5"><i className="w-2.5 h-2.5 rounded-full" style={{ background: COL[r.language] || '#8fa3c7' }} />{r.language}</span>}

@@ -1,10 +1,14 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { GraduationCap, Code2, ShieldCheck, Wallet, Bot, MapPin, Globe, Terminal } from 'lucide-react'
 import { gsap, prefersReduced } from '../lib/motion'
+import { FloatSymbols } from './SvgBits'
+const HI = [GraduationCap, Code2, ShieldCheck, Wallet, Bot, MapPin]
+const PI = [Globe, ShieldCheck, Terminal]
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
 
-export default function AboutPhotos() {
+export default function AboutPhotos({ compact = false }: { compact?: boolean }) {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const H = [
@@ -33,9 +37,10 @@ export default function AboutPhotos() {
     return () => ctx.revert()
   }, [])
   return (
-    <section ref={root} className="px-5 sm:px-10 py-16 sm:py-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-start">
+    <section ref={root} className="relative px-5 sm:px-10 py-8 sm:py-24 max-w-[1400px] mx-auto grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-20 items-start">
+      <FloatSymbols items={[{ s: 'code', x: '46%', y: '4%', size: 70 }, { s: 'bolt', x: '92%', y: '40%', size: 56, speed: 1.6, color: '#1a82ff' }, { s: 'braces', x: '2%', y: '78%', size: 64, speed: 0.7, color: '#1a82ff' }]} />
       <div className="relative pb-16 sm:pb-0">
-        <div className="ab-img1 relative overflow-hidden rounded-[28px] aspect-[4/5] border border-line">
+        <div className="ab-img1 relative overflow-hidden rounded-[28px] aspect-[4/4.2] sm:aspect-[4/5] border border-line">
           <img src="/assets/about1.jpg" alt="Mouhamed Amine Paré" className="absolute inset-0 w-full h-full object-cover scale-105" />
           <div className="absolute bottom-4 left-4 px-4 py-2 rounded-full bg-bg/70 backdrop-blur font-mono text-xs">📍 Bobo-Dioulasso, Burkina Faso 🇧🇫</div>
         </div>
@@ -51,14 +56,14 @@ export default function AboutPhotos() {
         <p className="ab-t mt-5 text-muted text-base sm:text-lg leading-relaxed">
           {t('Code, cyber-sécurité, Mobile Money, automatisation IA : je mène un projet de la sécurité des données jusqu’à l’expérience finale.', 'Code, cybersecurity, Mobile Money, AI automation: I drive a project from data security to the final experience.')}
         </p>
-        <blockquote className="ab-t mt-7 pl-5 border-l-2 border-gold font-serif italic text-xl sm:text-2xl text-ink/90">
+        <blockquote className="ab-t mt-5 sm:mt-7 pl-5 border-l-2 border-gold font-serif italic text-xl sm:text-2xl text-ink/90">
           {t('« Je préfère un projet qui marche vraiment, en production, à une démo qui brille sur le papier. »', '“I’d rather ship something that actually works in production than a demo that only looks good on paper.”')}
         </blockquote>
-        <ul className="ab-hl mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-3">
-          {H.map((h) => <li key={h} className="ab-h flex gap-3 text-sm text-ink/85"><span className="text-gold">✦</span>{h}</li>)}
+        <ul className={`ab-hl mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-3 ${compact ? 'hidden sm:grid' : ''}`}>
+          {H.map((h, i) => { const Ic = HI[i]; return <li key={h} className="ab-h flex gap-3 items-start text-sm text-ink/85"><Ic size={18} className="text-gold shrink-0 mt-0.5" />{h}</li> })}
         </ul>
-        <div className="mt-8 grid gap-3">
-          {P.map(([a, b]) => <div key={a} className="ab-t rounded-2xl border border-line p-5 bg-bg2/50"><div className="font-display font-bold text-lg">{a}</div><div className="text-sm text-muted mt-1">{b}</div></div>)}
+        <div className={`mt-8 grid gap-3 ${compact ? 'hidden sm:grid' : ''}`}>
+          {P.map(([a, b], i) => { const Ic = PI[i]; return <div key={a} className="ab-t flex gap-4 rounded-2xl border border-line p-5 bg-bg2/50"><span className="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0"><Ic size={22} /></span><div><div className="font-display font-bold text-lg">{a}</div><div className="text-sm text-muted mt-1">{b}</div></div></div> })}
         </div>
         <div className="ab-t mt-8 flex flex-wrap gap-3">
           <Magnetic><a href="/assets/cv.pdf" target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t('Télécharger mon CV', 'Download my CV')} ↓</a></Magnetic>

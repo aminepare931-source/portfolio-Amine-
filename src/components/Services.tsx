@@ -1,5 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
+import { useIsMobile } from '../lib/useMedia'
+import { Globe, ShoppingCart, Smartphone, Share2, Palette, Megaphone, Bot, Building2, BarChart3, Lightbulb, GraduationCap, ShieldCheck } from 'lucide-react'
 import { gsap, prefersReduced } from '../lib/motion'
+const ICONS = [Globe, ShoppingCart, Smartphone, Share2, Palette, Megaphone, Bot, Building2, BarChart3, Lightbulb, GraduationCap, ShieldCheck]
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
 
@@ -9,6 +12,7 @@ export default function Services() {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
+  const mobile = useIsMobile()
 
   const S = [
     [t('Sites web & vitrines', 'Websites'), t('Un site rapide, beau et trouvable sur Google.', 'A fast, beautiful site people can find on Google.')],
@@ -26,7 +30,7 @@ export default function Services() {
   ]
 
   useLayoutEffect(() => {
-    if (prefersReduced()) return
+    if (prefersReduced() || mobile) return
     const ctx = gsap.context(() => {
       const dist = () => track.current!.scrollWidth - window.innerWidth + 40
       gsap.to(track.current, {
@@ -39,21 +43,21 @@ export default function Services() {
       })
     }, root)
     return () => ctx.revert()
-  }, [])
+  }, [mobile])
 
   return (
-    <section ref={root} id="services" className="relative h-[100svh] overflow-hidden flex flex-col justify-center">
+    <section ref={root} id="services" className={`relative overflow-hidden flex flex-col justify-center ${mobile ? 'py-14' : 'h-[100svh]'}`}>
       <div className="px-5 sm:px-10 mb-8 sm:mb-12 flex items-end justify-between gap-6">
         <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)]">
           {t('Ce que je', 'What I')}<br /><span className="accent-serif">{t('construis', 'build')}</span>
         </h2>
         <p className="hidden md:block max-w-xs text-sm text-muted">{t('Les services de AMINE DIGITAL, mon entreprise. Faites défiler →', 'Services from AMINE DIGITAL, my company. Keep scrolling →')}</p>
       </div>
-      <div ref={track} className="flex gap-4 sm:gap-6 pl-5 sm:pl-10 pr-10 will-change-transform">
+      <div ref={track} className={`flex gap-4 sm:gap-6 pl-5 sm:pl-10 pr-10 will-change-transform ${mobile ? 'overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none]' : ''}`}>
         {S.map(([title, desc], i) => { const IM: Record<number, string> = { 1: 'e-commerce', 3: 'community-management', 7: 'digitalisation', 8: 'suivi-entreprise', 9: 'conseil', 10: 'formation' }; return (
-          <article key={i} className="sv-card shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] h-[46vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, rgba(26,130,255,.18), rgba(10,20,50,.9))' }}>
+          <article key={i} className="sv-card snap-start shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] h-[40vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, rgba(26,130,255,.18), rgba(10,20,50,.9))' }}>
             {IM[i] && <><img src={`/assets/services/${IM[i]}.jpg`} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700" /><div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" /></>}
-            <div className="sv-num relative font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>
+            <div className="relative flex items-start justify-between"><div className="sv-num font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>{(() => { const Ic = ICONS[i]; return <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold text-bg flex items-center justify-center shrink-0"><Ic size={26} /></span> })()}</div>
             <div className="relative">
               <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight mb-2 group-hover:text-gold transition-colors">{title}</h3>
               <p className="text-sm sm:text-base text-muted leading-relaxed">{desc}</p>
@@ -66,7 +70,7 @@ export default function Services() {
           <span className="font-display font-bold text-4xl sm:text-5xl leading-none">{t('Voir tous les services', 'See all services')} ↗</span>
         </a>
       </div>
-      <div className="absolute bottom-6 left-5 right-5 sm:left-10 sm:right-10 h-[2px] bg-line"><div className="sv-bar h-full bg-gold origin-left" style={{ transform: 'scaleX(0)' }} /></div>
+      <div className="absolute bottom-6 left-5 right-5 sm:left-10 sm:right-10 h-[2px] bg-line hidden sm:block"><div className="sv-bar h-full bg-gold origin-left" style={{ transform: 'scaleX(0)' }} /></div>
     </section>
   )
 }

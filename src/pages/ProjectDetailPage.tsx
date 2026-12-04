@@ -32,9 +32,9 @@ export default function ProjectDetailPage() {
   return (
     <div ref={root} className="min-h-screen pb-20">
       <Seo path={`/projets/${p.id}`} title={`${p.name} — Amine.Dev`} description={p.tagline || p.description} />
-      <div className="relative px-5 sm:px-10 pt-36 pb-16 overflow-hidden" style={{ background: `radial-gradient(ellipse 70% 80% at 80% 0%, ${p.color || '#1a82ff'}55, transparent 70%)` }}>
+      <div className="relative px-5 sm:px-10 pt-28 sm:pt-36 pb-10 sm:pb-16 overflow-hidden" style={{ background: `radial-gradient(ellipse 70% 80% at 80% 0%, ${p.color || '#1a82ff'}55, transparent 70%)` }}>
         <Link to="/projets" className="pd-f font-mono text-xs text-gold tracking-widest">← {t('PROJETS', 'PROJECTS')}</Link>
-        <h1 className="mt-6 font-display font-bold tracking-[-0.05em] leading-[0.88] text-[clamp(56px,15vw,240px)] max-w-[1400px]">
+        <h1 className="mt-6 font-display font-bold tracking-[-0.05em] leading-[0.88] text-[clamp(44px,15vw,240px)] max-w-[1400px]">
           {p.name.split(' ').map((w, k) => <span key={k} className="w-mask"><span className="pd-w w-in">{w}&nbsp;</span></span>)}
         </h1>
         <p className="pd-f mt-8 max-w-2xl text-xl sm:text-2xl text-ink/90 leading-snug">{p.tagline || p.description}</p>
@@ -42,8 +42,9 @@ export default function ProjectDetailPage() {
         {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
       </div>
 
+      {p.img && <div className="px-5 sm:px-10 max-w-[1200px] mx-auto mt-8"><img src={p.img} alt={p.name} className="pd-r w-full rounded-3xl border border-line object-cover" /></div>}
       <div className="px-5 sm:px-10 max-w-[1200px] mx-auto">
-        {p.fullDescription && <p className="pd-r text-lg sm:text-2xl leading-relaxed text-ink/85 py-16 border-b border-line">{p.fullDescription}</p>}
+        {p.fullDescription && <p className="pd-r text-base sm:text-2xl leading-relaxed text-ink/85 py-8 sm:py-16 border-b border-line">{p.fullDescription}</p>}
         {!!p.metrics?.length && <div className="pd-r grid grid-cols-2 md:grid-cols-3 gap-4 py-14 border-b border-line">
           {p.metrics.map((m) => <div key={m.label}><div className="font-display font-bold text-4xl sm:text-5xl text-gold tracking-tight">{m.value}</div><div className="text-sm text-muted mt-2">{m.label}</div></div>)}
         </div>}

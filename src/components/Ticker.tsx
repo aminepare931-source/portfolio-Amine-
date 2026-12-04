@@ -29,7 +29,7 @@ export default function Ticker() {
     return () => ctx.revert()
   }, [])
   return (
-    <div ref={root} className="py-10 sm:py-16 border-y border-line bg-bg2/60 -rotate-1 scale-[1.03]">
+    <div ref={root} className="py-5 sm:py-16 border-y border-line bg-bg2/60 -rotate-1 scale-[1.03]">
       <Row items={A} /><div className="h-2" /><Row items={B} rev outline />
     </div>
   )

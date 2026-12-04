@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
 import { prefetchProjects } from './lib/supabase'
 import Smooth from './components/motion/Smooth'
@@ -11,6 +11,10 @@ import Footer from './components/Footer'
 import Home from './pages/Home'
 import ProjectsPage from './pages/ProjectsPage'
 import ProjectDetailPage from './pages/ProjectDetailPage'
+import AboutPage from './pages/AboutPage'
+import SkillsPage from './pages/SkillsPage'
+import ParcoursPage from './pages/ParcoursPage'
+import GaleriePage from './pages/GaleriePage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -33,10 +37,10 @@ export default function App() {
               <Route path="/projets" element={<ProjectsPage />} />
               <Route path="/projets/:id" element={<ProjectDetailPage />} />
               <Route path="/contact" element={<ContactPage />} />
-              <Route path="/a-propos" element={<Navigate to="/#about" replace />} />
-              <Route path="/competences" element={<Navigate to="/#skills" replace />} />
-              <Route path="/parcours" element={<Navigate to="/#journey" replace />} />
-              <Route path="/galerie" element={<Navigate to="/#galerie" replace />} />
+              <Route path="/a-propos" element={<AboutPage />} />
+              <Route path="/competences" element={<SkillsPage />} />
+              <Route path="/parcours" element={<ParcoursPage />} />
+              <Route path="/galerie" element={<GaleriePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </main>

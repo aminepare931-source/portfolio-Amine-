@@ -18,9 +18,9 @@ export default function Manifesto() {
     return () => ctx.revert()
   }, [text])
   return (
-    <section ref={root} id="about" className="relative px-5 sm:px-10 py-28 sm:py-40 max-w-[1400px] mx-auto">
+    <section ref={root} id="about" className="relative px-5 sm:px-10 py-12 sm:py-40 max-w-[1400px] mx-auto">
       <div className="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-8">— {t('À propos', 'About')}</div>
-      <p className="font-display font-semibold text-[clamp(30px,5.6vw,82px)] leading-[1.08] tracking-tight">
+      <p className="font-display font-semibold text-[clamp(24px,5.6vw,82px)] leading-[1.08] tracking-tight">
         {words.map((w, i) => <span key={i} className="mf-w inline-block mr-[0.28em]">{w}</span>)}
       </p>
     </section>

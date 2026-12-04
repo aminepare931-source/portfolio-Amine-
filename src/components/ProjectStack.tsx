@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useIsMobile } from '../lib/useMedia'
 import { Link } from 'react-router-dom'
 import { gsap, prefersReduced } from '../lib/motion'
 import { fetchProjects, Project } from '../lib/supabase'
@@ -9,41 +10,44 @@ export default function ProjectStack() {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const [list, setList] = useState<Project[]>([])
-  useEffect(() => { fetchProjects().then((p) => setList(p.slice(0, 5))) }, [])
+  const mobile = useIsMobile()
+  useEffect(() => { fetchProjects().then((p) => setList(p.slice(0, mobile ? 3 : 4))) }, [])
 
   useLayoutEffect(() => {
     if (prefersReduced() || !list.length) return
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.pj-card')
       cards.forEach((c, i) => {
-        if (i < cards.length - 1) {
-          gsap.to(c, { scale: 0.9, opacity: 0.35, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 14%', scrub: true } })
+        if (!mobile && i < cards.length - 1) {
+          gsap.to(c, { scale: mobile ? 0.97 : 0.92, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 14%', scrub: true } })
         }
         gsap.from(c.querySelectorAll('.pj-in'), { y: 50, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 70%' } })
       })
     }, root)
     return () => ctx.revert()
-  }, [list])
+  }, [list, mobile])
 
   return (
-    <section ref={root} id="projets" className="relative px-4 sm:px-10 pt-24 pb-20 max-w-[1500px] mx-auto">
-      <div className="flex items-end justify-between mb-10 sm:mb-16 px-1">
-        <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)]">{t('Projets', 'Selected')}<br /><span className="accent-serif">{t('choisis', 'work')}</span></h2>
+    <section ref={root} id="projets" className="relative px-4 sm:px-10 pt-14 sm:pt-24 pb-12 sm:pb-20 max-w-[1500px] mx-auto">
+      <div className="flex items-end justify-between mb-6 sm:mb-16 px-1">
+        <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(40px,8vw,120px)]">{t('Projets', 'Selected')}<br /><span className="accent-serif">{t('choisis', 'work')}</span></h2>
         <Link to="/projets" className="hidden sm:inline text-sm font-mono text-gold">{t('Tous les projets', 'All projects')} →</Link>
       </div>
       {list.map((p, i) => (
-        <Link key={p.id} to={`/projets/${p.id}`} className="pj-card sticky block mb-6 sm:mb-10 origin-top rounded-[32px] border border-line overflow-hidden"
-          style={{ top: `calc(11vh + ${i * 14}px)`, background: `linear-gradient(150deg, ${p.color || '#1a82ff'}33, #0a1432 60%)` }}>
-          {p.img && <img src={p.img} alt="" className="absolute inset-0 w-full h-full object-cover opacity-25" />}
-          <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-6 p-6 sm:p-10 min-h-[56vh] md:min-h-[62vh]">
+        <Link key={p.id} to={`/projets/${p.id}`} className={`pj-card ${mobile ? '' : 'sticky'} block mb-4 sm:mb-10 origin-top rounded-[28px] sm:rounded-[32px] border border-line overflow-hidden`}
+          style={{ top: mobile ? undefined : `calc(11vh + ${i * 14}px)`, background: `linear-gradient(150deg, ${p.color || '#1a82ff'}33, #0a1432 60%)` }}>
+          <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-4 sm:gap-6 p-5 sm:p-10 md:min-h-[62vh]">
             <div className="flex flex-col justify-between">
+              <div className="pj-in relative overflow-hidden rounded-2xl mb-4 aspect-[16/8] sm:aspect-[16/8] border border-line flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${p.color || '#1a82ff'}, #0a1432)` }}>
+                {p.img ? <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover" draggable={false} /> : <span className="text-6xl sm:text-7xl">{p.emoji || '🚀'}</span>}
+              </div>
               <div className="pj-in font-mono text-xs tracking-widest text-muted">{String(i + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</div>
-              <h3 className="pj-in font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8.5vw,128px)] my-6">{p.name}</h3>
+              <h3 className="pj-in font-display font-bold tracking-tighter leading-[0.9] text-[clamp(36px,8.5vw,128px)] my-3 sm:my-6">{p.name}</h3>
               <div className="pj-in flex flex-wrap gap-2">{p.tags.slice(0, 5).map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
             </div>
             <div className="flex flex-col justify-between gap-6">
-              <p className="pj-in text-lg sm:text-xl leading-snug text-ink/90">{p.tagline || p.description}</p>
-              <div className="pj-in grid grid-cols-2 gap-3">
+              <p className="pj-in text-base sm:text-xl leading-snug text-ink/90 line-clamp-3 sm:line-clamp-none">{p.tagline || p.description}</p>
+              <div className="pj-in hidden sm:grid grid-cols-2 gap-3">
                 {(p.metrics || []).slice(0, 4).map((m) => (
                   <div key={m.label} className="rounded-2xl border border-line bg-bg/40 p-4">
                     <div className="font-display font-bold text-xl sm:text-2xl text-gold leading-tight">{m.value}</div>

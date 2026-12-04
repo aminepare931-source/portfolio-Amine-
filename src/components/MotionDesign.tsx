@@ -20,12 +20,12 @@ export default function MotionDesign() {
     return () => ctx.revert()
   }, [])
   return (
-    <section ref={root} id="motion-design" className="px-5 sm:px-10 py-24 max-w-[1400px] mx-auto">
+    <section ref={root} id="motion-design" className="px-5 sm:px-10 py-10 sm:py-24 max-w-[1400px] mx-auto">
       <div className="relative rounded-[36px] border border-line overflow-hidden p-7 sm:p-14" style={{ background: 'linear-gradient(150deg, rgba(26,130,255,.25), #0a1432 60%)' }}>
         <div className="font-mono text-xs tracking-[0.25em] uppercase text-gold mb-5">✦ {t('Nouvelle compétence', 'New skill')}</div>
         <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(44px,8vw,120px)] max-w-3xl">Motion <span className="accent-serif">design</span></h2>
         <p className="mt-6 max-w-xl text-lg text-ink/80">{t("Animation, storytelling visuel et vidéos publicitaires — produits en autonomie pour donner vie aux marques et aux idées.", 'Animation, visual storytelling and ad videos — self-produced to bring brands and ideas to life.')}</p>
-        <div className="mt-10 grid md:grid-cols-3 gap-4 relative z-10">
+        <div className="mt-6 sm:mt-10 grid md:grid-cols-3 gap-3 sm:gap-4 relative z-10">
           {F.map(([a, b]) => <div key={a} className="md-c rounded-2xl border border-line bg-bg/50 p-6"><div className="font-display font-bold text-xl mb-2">{a}</div><div className="text-sm text-muted leading-relaxed">{b}</div></div>)}
         </div>
         <Magnetic className="mt-10"><a href="https://wa.me/22654412618?text=Bonjour%20Amine%2C%20je%20souhaite%20discuter%20d%27un%20projet%20motion%20design" target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t("Discuter d'un projet", 'Discuss a project')} ↗</a></Magnetic>
