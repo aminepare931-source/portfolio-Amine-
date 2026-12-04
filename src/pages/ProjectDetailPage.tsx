@@ -44,7 +44,7 @@ export default function ProjectDetailPage() {
         {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
       </div>
 
-      {p.img && <div className="px-5 sm:px-10 max-w-[1200px] mx-auto mt-8"><img src={p.img} alt={p.name} className="pd-r w-full rounded-3xl border border-line object-cover" /></div>}
+      {p.img && <div className="px-5 sm:px-10 max-w-[1200px] mx-auto mt-8"><img src={p.img} alt={p.name} className="pd-r w-full sm:w-auto sm:max-w-[560px] max-h-[260px] sm:max-h-[300px] rounded-2xl border border-line object-cover" /></div>}
       <div className="px-5 sm:px-10 max-w-[1200px] mx-auto">
         {p.fullDescription && <p className="pd-r text-base sm:text-2xl leading-relaxed text-ink/85 py-8 sm:py-16 border-b border-line">{p.fullDescription}</p>}
         {!!p.metrics?.length && <div className="pd-r grid grid-cols-2 md:grid-cols-3 gap-4 py-14 border-b border-line">
