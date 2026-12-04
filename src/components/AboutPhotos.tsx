@@ -12,17 +12,17 @@ export default function AboutPhotos({ compact = false }: { compact?: boolean }) 
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const H = [
-    t('BAC Pro Énergie Solaire, BEP & BEPC', 'Professional BAC Solar Energy, BEP & BEPC'),
-    t('Fullstack : TypeScript, Python, C/C++, PHP, Go', 'Fullstack: TypeScript, Python, C/C++, PHP, Go'),
-    t('Cyber-sécurité : audits OWASP, APIs & JWT', 'Cybersecurity: OWASP audits, APIs & JWT'),
-    t('Mobile Money : CinetPay, Orange, Moov', 'Mobile Money: CinetPay, Orange, Moov'),
-    t('Automatisation IA : bots WhatsApp, Gemini SDK', 'AI automation: WhatsApp bots, Gemini SDK'),
-    t('Bobo-Dioulasso — Dispo remote international', 'Bobo-Dioulasso — Available worldwide remote'),
+    t('Bac Pro Énergie Solaire, BEP et BEPC', 'Pro Bac in Solar Energy, BEP and BEPC'),
+    t('Je code en TypeScript, Python, C/C++, PHP et Go', 'I code in TypeScript, Python, C/C++, PHP and Go'),
+    t('Je teste la sécurité de mes applis (OWASP, APIs, JWT)', 'I test the security of my apps (OWASP, APIs, JWT)'),
+    t('Je branche le Mobile Money : CinetPay, Orange, Moov', 'I plug in Mobile Money: CinetPay, Orange, Moov'),
+    t('Je fais des bots WhatsApp et de l’IA avec Gemini', 'I build WhatsApp bots and AI with Gemini'),
+    t('À Bobo-Dioulasso, et dispo à distance partout', 'Based in Bobo-Dioulasso, available remotely anywhere'),
   ]
   const P = [
-    [t('Penser produit fini', 'Think finished product'), t('Pas juste du code qui marche : une interface propre et une expérience fluide.', 'Not just code that works: a clean interface and a smooth experience.')],
-    [t('La sécurité, pas en option', 'Security, not optional'), t('Chaque système audité (OWASP), sécurisé et chiffré de bout en bout.', 'Every system audited (OWASP), secured and encrypted end-to-end.')],
-    [t('Plusieurs langages', 'Multiple languages'), t('TS, Python, C/C++, PHP, Go, Bash — le bon outil pour chaque défi.', 'TS, Python, C/C++, PHP, Go, Bash — the right tool for each challenge.')],
+    [t('Beau et simple', 'Nice and simple'), t('Je veux que ce soit joli, mais surtout facile à utiliser.', 'I want it to look good, but above all to be easy to use.')],
+    [t('La sécurité d’abord', 'Security first'), t('Avant de mettre en ligne, je vérifie que rien n’est ouvert aux pirates.', 'Before going live, I check that nothing is open to hackers.')],
+    [t('Le bon outil', 'The right tool'), t('Je ne reste pas bloqué sur un seul langage : je prends celui qui va bien pour le projet.', 'I’m not stuck on one language: I pick the one that fits the project.')],
   ]
   useLayoutEffect(() => {
     if (prefersReduced()) return
@@ -49,16 +49,13 @@ export default function AboutPhotos({ compact = false }: { compact?: boolean }) 
         </div>
       </div>
       <div className="ab-txt">
-        <div className="ab-t font-mono text-xs tracking-[0.25em] uppercase text-gold mb-5">— {t('À propos d’Amine Paré', 'About Amine Paré')}</div>
+        <div className="ab-t font-mono text-xs tracking-[0.25em] uppercase text-gold mb-5">— {t('Qui je suis', 'Who I am')}</div>
         <p className="ab-t font-display font-semibold text-2xl sm:text-4xl leading-tight tracking-tight">
-          {t('Développeur fullstack et créateur digital autodidacte, formé en construisant de vrais produits.', 'Self-taught fullstack developer and digital creator, trained by building real products.')}
+          {t('Je suis développeur autodidacte, à Bobo-Dioulasso.', 'I’m a self-taught developer from Bobo-Dioulasso.')}
         </p>
         <p className="ab-t mt-5 text-muted text-base sm:text-lg leading-relaxed">
-          {t('Code, cyber-sécurité, Mobile Money, automatisation IA : je mène un projet de la sécurité des données jusqu’à l’expérience finale.', 'Code, cybersecurity, Mobile Money, AI automation: I drive a project from data security to the final experience.')}
+          {t('Ça fait environ 3 ans que je code. Avant, je faisais du graphisme et de la vente en ligne, puis je me suis mis au code et je ne me suis plus arrêté. Aujourd’hui je fais des sites, des applis, des paiements Mobile Money, de la sécurité et un peu d’IA.', 'I’ve been coding for about 3 years. Before that I did graphic design and online selling, then I got into code and never stopped. Today I build websites, apps, Mobile Money payments, security and a bit of AI.')}
         </p>
-        <blockquote className="ab-t mt-5 sm:mt-7 pl-5 border-l-2 border-gold font-serif italic text-xl sm:text-2xl text-ink/90">
-          {t('« Je préfère un projet qui marche vraiment, en production, à une démo qui brille sur le papier. »', '“I’d rather ship something that actually works in production than a demo that only looks good on paper.”')}
-        </blockquote>
         <ul className={`ab-hl mt-8 grid sm:grid-cols-2 gap-x-6 gap-y-3 ${compact ? 'hidden sm:grid' : ''}`}>
           {H.map((h, i) => { const Ic = HI[i]; return <li key={h} className="ab-h flex gap-3 items-start text-sm text-ink/85"><Ic size={18} className="text-gold shrink-0 mt-0.5" />{h}</li> })}
         </ul>

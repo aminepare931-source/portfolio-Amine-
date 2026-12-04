@@ -6,8 +6,8 @@ export default function Manifesto() {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const text = t(
-    'Autodidacte à Bobo-Dioulasso, je transforme des idées en produits web, mobiles et IA : rapides même sur connexion modérée, sécurisés, et pensés pour le paiement Mobile Money.',
-    'Self-taught in Bobo-Dioulasso, I turn ideas into web, mobile and AI products: fast even on modest connections, secure, and built for Mobile Money payments.'
+    'Moi c’est Amine. Je fais des sites, des applis et des bots WhatsApp pour les gens d’ici. J’ai tout appris tout seul, en construisant de vrais projets, et je fais en sorte que ça marche bien même quand la connexion est lente.',
+    'I’m Amine. I build websites, apps and WhatsApp bots for the people around me. I taught myself everything by building real projects, and I make sure it all works well even on a slow connection.'
   )
   const words = text.split(' ')
   useLayoutEffect(() => {

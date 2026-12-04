@@ -6,6 +6,7 @@ import { FEATURED_PROJECTS } from '../data/projectsData'
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from '../components/motion/Magnetic'
 import Seo from '../components/Seo'
+import { StatusBadge } from '../lib/status'
 
 export default function ProjectDetailPage() {
   const { id } = useParams()
@@ -38,7 +39,8 @@ export default function ProjectDetailPage() {
           {p.name.split(' ').map((w, k) => <span key={k} className="w-mask"><span className="pd-w w-in">{w}&nbsp;</span></span>)}
         </h1>
         <p className="pd-f mt-8 max-w-2xl text-xl sm:text-2xl text-ink/90 leading-snug">{p.tagline || p.description}</p>
-        <div className="pd-f mt-8 flex flex-wrap gap-2">{p.tags.map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
+        <div className="pd-f mt-6"><StatusBadge status={p.status} t={t} /></div>
+        <div className="pd-f mt-4 flex flex-wrap gap-2">{p.tags.map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
         {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
       </div>
 

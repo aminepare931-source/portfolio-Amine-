@@ -7,12 +7,12 @@ export default function Gallery({ compact = false }: { compact?: boolean }) {
   const root = useRef<HTMLElement>(null)
   const [open, setOpen] = useState<number | null>(null)
   const ITEMS = [
-    ['/assets/hero.jpg', t('Portrait professionnel', 'Professional portrait'), t("L'attitude et la rigueur d'un développeur prêt pour l'international.", 'The attitude and rigor of a developer ready for the world.')],
-    ['/assets/about1.jpg', t('Style décontracté & créatif', 'Relaxed & creative'), t('Session de travail intensive à Bobo-Dioulasso, Burkina Faso.', 'Intensive work session in Bobo-Dioulasso, Burkina Faso.')],
-    ['/assets/about2.jpg', t("Regard vers l'avenir", 'Looking ahead'), t('Fierté des racines africaines et vision tournée vers le futur.', 'Pride in African roots and a vision turned to the future.')],
-    ['/assets/contact-avatar.jpg', t('Tenue traditionnelle', 'Traditional outfit'), t('Entre héritage burkinabè et exigence professionnelle.', 'Between Burkinabè heritage and professional standards.')],
-    ['/assets/footer-avatar.jpg', t('Portrait sobre', 'Clean portrait'), t("Simplicité et élégance, l'essentiel mis en avant.", 'Simplicity and elegance, the essentials up front.')],
-    ['/assets/hero-cutout.png', t('Costume', 'Suit'), t('Le sérieux du professionnel.', 'The professional side.')],
+    ['/assets/hero.jpg', t('Portrait professionnel', 'Professional portrait'), t('Photo pro, en costume.', 'Professional photo, in a suit.')],
+    ['/assets/about1.jpg', t('Décontracté', 'Relaxed'), t('Une pose décontractée, à Bobo-Dioulasso.', 'A relaxed pose, in Bobo-Dioulasso.')],
+    ['/assets/about2.jpg', t('Vers l’avenir', 'Looking ahead'), t('Fier d’où je viens, les yeux sur la suite.', 'Proud of where I come from, eyes on what’s next.')],
+    ['/assets/contact-avatar.jpg', t('Tenue traditionnelle', 'Traditional outfit'), t('Ma tenue traditionnelle.', 'My traditional outfit.')],
+    ['/assets/footer-avatar.jpg', t('Simple', 'Simple'), t('Un portrait simple.', 'A simple portrait.')],
+    ['/assets/hero-cutout.png', t('Costume', 'Suit'), t('Version sérieuse.', 'The serious version.')],
   ]
   useLayoutEffect(() => {
     if (prefersReduced()) return

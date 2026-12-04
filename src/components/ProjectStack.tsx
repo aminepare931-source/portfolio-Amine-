@@ -5,6 +5,7 @@ import { gsap, prefersReduced } from '../lib/motion'
 import { fetchProjects, Project } from '../lib/supabase'
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
+import { StatusBadge } from '../lib/status'
 
 export default function ProjectStack() {
   const { t } = useLanguage()
@@ -18,8 +19,8 @@ export default function ProjectStack() {
     const ctx = gsap.context(() => {
       const cards = gsap.utils.toArray<HTMLElement>('.pj-card')
       cards.forEach((c, i) => {
-        if (!mobile && i < cards.length - 1) {
-          gsap.to(c, { scale: mobile ? 0.97 : 0.92, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: 'top 14%', scrub: true } })
+        if (i < cards.length - 1) {
+          gsap.to(c, { scale: mobile ? 0.94 : 0.92, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 90%', end: mobile ? 'top 12%' : 'top 14%', scrub: true } })
         }
         gsap.from(c.querySelectorAll('.pj-in'), { y: 50, opacity: 0, stagger: 0.08, duration: 0.8, ease: 'power3.out', scrollTrigger: { trigger: c, start: 'top 70%' } })
       })
@@ -34,15 +35,15 @@ export default function ProjectStack() {
         <Link to="/projets" className="hidden sm:inline text-sm font-mono text-gold">{t('Tous les projets', 'All projects')} →</Link>
       </div>
       {list.map((p, i) => (
-        <Link key={p.id} to={`/projets/${p.id}`} className={`pj-card ${mobile ? '' : 'sticky'} block mb-4 sm:mb-10 origin-top rounded-[28px] sm:rounded-[32px] border border-line overflow-hidden`}
-          style={{ top: mobile ? undefined : `calc(11vh + ${i * 14}px)`, background: `linear-gradient(150deg, ${p.color || '#1a82ff'}33, #0a1432 60%)` }}>
-          <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-4 sm:gap-6 p-5 sm:p-10 md:min-h-[62vh]">
+        <Link key={p.id} to={`/projets/${p.id}`} className={`pj-card sticky block mb-4 sm:mb-10 origin-top rounded-[28px] sm:rounded-[32px] border border-line overflow-hidden`}
+          style={{ top: mobile ? `calc(9vh + ${i * 9}px)` : `calc(11vh + ${i * 14}px)`, background: `linear-gradient(150deg, ${p.color || '#1a82ff'}33, #0a1432 60%)` }}>
+          <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-3 sm:gap-6 p-4 sm:p-10 md:min-h-[56vh]">
             <div className="flex flex-col justify-between">
-              <div className="pj-in relative overflow-hidden rounded-2xl mb-4 aspect-[16/8] sm:aspect-[16/8] border border-line flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${p.color || '#1a82ff'}, #0a1432)` }}>
-                {p.img ? <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover" draggable={false} /> : <span className="text-6xl sm:text-7xl">{p.emoji || '🚀'}</span>}
+              <div className="pj-in relative overflow-hidden rounded-2xl mb-3 sm:mb-4 h-24 sm:h-40 max-w-full sm:max-w-[420px] border border-line flex items-center justify-center" style={{ background: `linear-gradient(135deg, ${p.color || '#1a82ff'}, #0a1432)` }}>
+                {p.img ? <img src={p.img} alt={p.name} className="absolute inset-0 w-full h-full object-cover" draggable={false} /> : <span className="text-5xl sm:text-6xl">{p.emoji || '🚀'}</span>}
               </div>
-              <div className="pj-in font-mono text-xs tracking-widest text-muted">{String(i + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}</div>
-              <h3 className="pj-in font-display font-bold tracking-tighter leading-[0.9] text-[clamp(36px,8.5vw,128px)] my-3 sm:my-6">{p.name}</h3>
+              <div className="pj-in flex items-center gap-3 font-mono text-xs tracking-widest text-muted">{String(i + 1).padStart(2, '0')} / {String(list.length).padStart(2, '0')}<StatusBadge status={p.status} t={t} className="tracking-normal" /></div>
+              <h3 className="pj-in font-display font-bold tracking-tighter leading-[0.9] text-[clamp(32px,7.5vw,112px)] my-2 sm:my-5">{p.name}</h3>
               <div className="pj-in flex flex-wrap gap-2">{p.tags.slice(0, 5).map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
             </div>
             <div className="flex flex-col justify-between gap-6">
