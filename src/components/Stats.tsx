@@ -8,7 +8,7 @@ export default function Stats() {
   const { t } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const items = [
-    { n: 3, s: '+', l: t("Années d'expérience", 'Years of experience') },
+    { n: 4, s: '+', l: t("Années d'expérience", 'Years of experience') },
     { n: 12, s: '+', l: t('Projets déployés', 'Projects shipped') },
     { n: 42, s: '+', l: t('Technologies maîtrisées', 'Technologies mastered') },
     { n: 100, s: '%', l: t('Rigueur & fiabilité', 'Rigor & reliability') },
