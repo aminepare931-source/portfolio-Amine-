@@ -9,7 +9,7 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
   },
   '/a-propos': {
     title: `À propos — ${NAME}, développeur à Bobo-Dioulasso`,
-    description: "Qui est Mouhamed Amine Paré (Amine.Dev) : développeur autodidacte au Burkina Faso, environ trois ans d'expérience en développement web et mobile, IA, marketing digital et cybersécurité.",
+    description: "Qui est Mouhamed Amine Paré (Amine.Dev) : développeur autodidacte au Burkina Faso, 4 ans d'expérience en développement web et mobile, IA, marketing digital et cybersécurité.",
   },
   '/competences': {
     title: `Compétences — ${NAME} (Amine.Dev)`,
