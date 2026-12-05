@@ -28,7 +28,7 @@ export interface Project {
 // l'impression de lenteur : chaque visite relançait un fetch complet).
 let _projectsCache: Project[] | null = null
 let _projectsPromise: Promise<Project[]> | null = null
-const SESSION_CACHE_KEY = 'projects-cache-v1'
+const SESSION_CACHE_KEY = 'projects-cache-v2'
 
 function readSessionCache(): Project[] | null {
   try {
@@ -48,10 +48,15 @@ function writeSessionCache(data: Project[]) {
 }
 
 async function loadProjects(): Promise<Project[]> {
+  const fresh = await loadRemote()
+  return fresh || FEATURED_PROJECTS
+}
+
+async function loadRemote(): Promise<Project[] | null> {
   try {
     const res = await fetch(
       `${SB_URL}/rest/v1/projects?select=*&order=position.asc,created_at.asc`,
-      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` } }
+      { headers: { apikey: SB_KEY, Authorization: `Bearer ${SB_KEY}` }, cache: 'no-store' }
     )
     if (res.ok) {
       const data = await res.json()
@@ -69,7 +74,7 @@ async function loadProjects(): Promise<Project[]> {
   } catch (e) {
     console.warn('Supabase fetch fallback to local projects', e)
   }
-  return FEATURED_PROJECTS
+  return null
 }
 
 export async function fetchProjects(): Promise<Project[]> {
@@ -79,18 +84,17 @@ export async function fetchProjects(): Promise<Project[]> {
   if (fromSession) {
     _projectsCache = fromSession
     // Revalide en arrière-plan sans bloquer l'affichage
-    loadProjects().then((fresh) => {
-      _projectsCache = fresh
-      writeSessionCache(fresh)
+    loadRemote().then((fresh) => {
+      if (fresh) { _projectsCache = fresh; writeSessionCache(fresh) }
     })
     return fromSession
   }
 
   if (!_projectsPromise) {
-    _projectsPromise = loadProjects().then((data) => {
-      _projectsCache = data
-      writeSessionCache(data)
-      return data
+    _projectsPromise = loadRemote().then((data) => {
+      if (data) { _projectsCache = data; writeSessionCache(data); return data }
+      _projectsPromise = null
+      return FEATURED_PROJECTS
     })
   }
   return _projectsPromise
