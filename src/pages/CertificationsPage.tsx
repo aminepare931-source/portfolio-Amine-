@@ -1,0 +1,9 @@
+import { useLanguage } from '../context/LanguageContext'
+import Page from '../components/Page'
+import Certifications from '../components/Certifications'
+import ScrollWords from '../components/ScrollWords'
+import ContactBig from '../components/ContactBig'
+export default function CertificationsPage() {
+  const { t } = useLanguage()
+  return <Page path="/certifications"><Certifications /><div className="hidden md:block"><ScrollWords words={[t('CERTIFIÉ', 'CERTIFIED'), t('FORMATION', 'TRAINING'), t('APPRENTISSAGE', 'LEARNING')]} /></div><ContactBig /></Page>
+}

@@ -15,6 +15,7 @@ import ProjectDetailPage from './pages/ProjectDetailPage'
 import AboutPage from './pages/AboutPage'
 import SkillsPage from './pages/SkillsPage'
 import ParcoursPage from './pages/ParcoursPage'
+import CertificationsPage from './pages/CertificationsPage'
 import GaleriePage from './pages/GaleriePage'
 import ContactPage from './pages/ContactPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -41,6 +42,7 @@ export default function App() {
               <Route path="/a-propos" element={<AboutPage />} />
               <Route path="/competences" element={<SkillsPage />} />
               <Route path="/parcours" element={<ParcoursPage />} />
+              <Route path="/certifications" element={<CertificationsPage />} />
               <Route path="/galerie" element={<GaleriePage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>

@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { Sun, Moon, User, Briefcase, FolderGit2, Code2, Route, Camera, Mail } from 'lucide-react'
+import { Award, Sun, Moon, User, Briefcase, FolderGit2, Code2, Route, Camera, Mail } from 'lucide-react'
 import { gsap, lenis, scrollToId } from '../lib/motion'
 import { useTheme } from '../context/ThemeContext'
 import { useLanguage } from '../context/LanguageContext'
@@ -23,6 +23,7 @@ export default function Nav() {
     { id: 'projets', label: t('Projets', 'Projects'), to: '/projets', Ic: FolderGit2 },
     { id: 'competences', label: t('Compétences', 'Skills'), to: '/competences', Ic: Code2 },
     { id: 'parcours', label: t('Parcours', 'Journey'), to: '/parcours', Ic: Route },
+    { id: 'certifications', label: 'Certifications', to: '/certifications', Ic: Award },
     { id: 'galerie', label: t('Galerie', 'Gallery'), to: '/galerie', Ic: Camera },
     { id: 'contact', label: 'Contact', to: '/contact', Ic: Mail },
   ]

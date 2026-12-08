@@ -11,6 +11,7 @@ import GithubLive from '../components/GithubLive'
 import MotionDesign from '../components/MotionDesign'
 import Journey from '../components/Journey'
 import Gallery from '../components/Gallery'
+import Certifications from '../components/Certifications'
 import Testimonials from '../components/Testimonials'
 import ContactBig from '../components/ContactBig'
 import ScrollWords from '../components/ScrollWords'
@@ -20,7 +21,7 @@ import Seo from '../components/Seo'
 import { PAGE_SEO, PERSON_JSONLD } from '../seoRoutes'
 import { useLanguage } from '../context/LanguageContext'
 
-const DOTS: [string, string, string][] = [['top', 'Accueil', 'Home'], ['about', 'À propos', 'About'], ['services', 'Services', 'Services'], ['projets', 'Projets', 'Projects'], ['skills', 'Compétences', 'Skills'], ['journey', 'Parcours', 'Journey'], ['galerie', 'Galerie', 'Gallery'], ['contact', 'Contact', 'Contact']]
+const DOTS: [string, string, string][] = [['top', 'Accueil', 'Home'], ['about', 'À propos', 'About'], ['services', 'Services', 'Services'], ['projets', 'Projets', 'Projects'], ['skills', 'Compétences', 'Skills'], ['journey', 'Parcours', 'Journey'], ['certifications', 'Certifications', 'Certifications'], ['galerie', 'Galerie', 'Gallery'], ['contact', 'Contact', 'Contact']]
 
 function More({ to, label }: { to: string; label: string }) {
   return <div className="px-5 sm:px-10 max-w-[1400px] mx-auto -mt-2 sm:-mt-8 mb-6 sm:mb-10 text-right"><Link to={to} className="inline-flex px-6 py-3 rounded-full border border-line font-mono text-xs tracking-widest uppercase hover:border-gold hover:text-gold transition-colors">{label} →</Link></div>
@@ -48,6 +49,8 @@ export default function Home({ ready }: { ready: boolean }) {
       <MotionDesign />
       <Journey compact />
       <More to="/parcours" label={t('Page Parcours', 'Journey page')} />
+      <Certifications compact />
+      <More to="/certifications" label={t('Page Certifications', 'Certifications page')} />
       <div className="hidden md:block"><DrawDivider /></div>
       <Gallery compact />
       <More to="/galerie" label={t('Page Galerie', 'Gallery page')} />

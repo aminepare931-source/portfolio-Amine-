@@ -23,6 +23,10 @@ export const PAGE_SEO: Record<string, { title: string; description: string }> = 
     title: `Parcours — ${NAME} (Amine.Dev)`,
     description: "Le parcours de Mouhamed Amine Paré : des débuts en autodidacte à Bobo-Dioulasso jusqu'aux projets web, mobiles et d'IA.",
   },
+  '/certifications': {
+    title: `Certifications — ${NAME} (Amine.Dev)`,
+    description: "Certifications et formations de Mouhamed Amine Paré (Amine.Dev), développeur web, mobile et IA à Bobo-Dioulasso.",
+  },
   '/galerie': {
     title: `Galerie — ${NAME} (Amine.Dev)`,
     description: "Galerie de créations, explorations visuelles et motion design de Mouhamed Amine Paré (Amine.Dev).",
@@ -40,6 +44,7 @@ export const PAGE_SEO_EN: Record<string, { title: string; description: string }>
   '/competences': { title: `Skills — ${NAME} (Amine.Dev)`, description: 'Technologies and know-how of Mouhamed Amine Paré: web and mobile development, AI integration, digital marketing and cybersecurity.' },
   '/projets': { title: `Projects — ${NAME} (Amine.Dev)`, description: 'Projects by Mouhamed Amine Paré: web and mobile apps, platforms, AI tools and websites, with their description and status.' },
   '/parcours': { title: `Journey — ${NAME} (Amine.Dev)`, description: 'The journey of Mouhamed Amine Paré: from self-taught beginnings in Bobo-Dioulasso to web, mobile and AI projects.' },
+  '/certifications': { title: `Certifications — ${NAME} (Amine.Dev)`, description: 'Certifications and training of Mouhamed Amine Paré (Amine.Dev), web, mobile and AI developer in Bobo-Dioulasso.' },
   '/galerie': { title: `Gallery — ${NAME} (Amine.Dev)`, description: 'Gallery of creations, visual explorations and motion design by Mouhamed Amine Paré (Amine.Dev).' },
   '/contact': { title: `Contact — ${NAME}, developer in Bobo-Dioulasso`, description: 'Contact Mouhamed Amine Paré (Amine.Dev) in Bobo-Dioulasso, Burkina Faso, for a website, app, AI or digital marketing project.' },
 }
