@@ -2,13 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useIsMobile } from '../lib/useMedia'
 import { Link } from 'react-router-dom'
 import { gsap, prefersReduced } from '../lib/motion'
-import { fetchProjects, Project } from '../lib/supabase'
+import { fetchProjects, localizeProject, Project } from '../lib/supabase'
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
 import { StatusBadge } from '../lib/status'
 
 export default function ProjectStack() {
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const root = useRef<HTMLElement>(null)
   const [list, setList] = useState<Project[]>([])
   const mobile = useIsMobile()
@@ -34,8 +34,8 @@ export default function ProjectStack() {
         <h2 className="font-display font-bold tracking-tighter leading-[0.9] text-[clamp(40px,8vw,120px)]">{t('Projets', 'Selected')}<br /><span className="accent-serif">{t('choisis', 'work')}</span></h2>
         <Link to="/projets" className="hidden sm:inline text-sm font-mono text-gold">{t('Tous les projets', 'All projects')} →</Link>
       </div>
-      {list.map((p, i) => (
-        <Link key={p.id} to={`/projets/${p.id}`} className={`pj-card sticky block mb-4 sm:mb-10 origin-top rounded-[28px] sm:rounded-[32px] border border-line overflow-hidden`}
+      {list.map((p0, i) => localizeProject(p0, lang)).map((p, i) => (
+        <Link key={p.id} to={`/projets/${p.id}`} className={`keep-dark pj-card sticky block mb-4 sm:mb-10 origin-top rounded-[28px] sm:rounded-[32px] border border-line overflow-hidden`}
           style={{ top: mobile ? `calc(9vh + ${i * 9}px)` : `calc(11vh + ${i * 14}px)`, background: `linear-gradient(150deg, ${p.color || '#1a82ff'}33, #0a1432 60%)` }}>
           <div className="relative grid md:grid-cols-[1.1fr_1fr] gap-3 sm:gap-6 p-4 sm:p-10 md:min-h-[56vh]">
             <div className="flex flex-col justify-between">

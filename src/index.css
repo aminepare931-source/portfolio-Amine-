@@ -4,7 +4,25 @@
 @tailwind components;
 @tailwind utilities;
 
-:root { --bg:#050b1f; --ink:#eaf1ff; --blue:#1a82ff; --gold:#ffc933; }
+/* Thème : les couleurs sont des canaux RGB pour que Tailwind garde les opacités (bg-bg/70, text-ink/90…) */
+:root {
+  --c-bg: 5 11 31; --c-bg2: 10 20 50; --c-ink: 234 241 255; --c-muted: 143 163 199;
+  --c-blue: 26 130 255; --c-brand: 0 104 232; --c-gold: 255 201 51;
+  --bg: rgb(var(--c-bg)); --ink: rgb(var(--c-ink)); --blue: rgb(var(--c-blue)); --gold: rgb(var(--c-gold));
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --c-bg: 245 247 253; --c-bg2: 232 238 251; --c-ink: 10 20 50; --c-muted: 74 92 128;
+  --c-blue: 10 106 224; --c-brand: 0 104 232; --c-gold: 184 120 0;
+  color-scheme: light;
+}
+/* Blocs qui restent sombres même en mode clair (cartes colorées, section contact) */
+:root[data-theme='light'] .keep-dark {
+  --c-bg: 5 11 31; --c-bg2: 10 20 50; --c-ink: 234 241 255; --c-muted: 143 163 199;
+  --c-blue: 26 130 255; --c-gold: 255 201 51;
+  color: rgb(var(--c-ink));
+}
+body, header, footer, section { transition: background-color .35s, color .35s; }
 * { box-sizing: border-box; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -17,6 +35,7 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--gold); color: #050b1f; }
+:root[data-theme='light'] .noise::after { opacity: .035; }
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-thumb { background: var(--blue); }
 
@@ -32,8 +51,8 @@ body {
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(234,241,255,.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(234,241,255,.05) 1px, transparent 1px);
+    linear-gradient(rgb(var(--c-ink) / .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-ink) / .05) 1px, transparent 1px);
   background-size: 64px 64px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 75%);
 }

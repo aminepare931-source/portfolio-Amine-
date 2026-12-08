@@ -20,7 +20,7 @@ import Seo from '../components/Seo'
 import { PAGE_SEO, PERSON_JSONLD } from '../seoRoutes'
 import { useLanguage } from '../context/LanguageContext'
 
-const DOTS: [string, string][] = [['top', 'Accueil'], ['about', 'À propos'], ['services', 'Services'], ['projets', 'Projets'], ['skills', 'Compétences'], ['journey', 'Parcours'], ['galerie', 'Galerie'], ['contact', 'Contact']]
+const DOTS: [string, string, string][] = [['top', 'Accueil', 'Home'], ['about', 'À propos', 'About'], ['services', 'Services', 'Services'], ['projets', 'Projets', 'Projects'], ['skills', 'Compétences', 'Skills'], ['journey', 'Parcours', 'Journey'], ['galerie', 'Galerie', 'Gallery'], ['contact', 'Contact', 'Contact']]
 
 function More({ to, label }: { to: string; label: string }) {
   return <div className="px-5 sm:px-10 max-w-[1400px] mx-auto -mt-2 sm:-mt-8 mb-6 sm:mb-10 text-right"><Link to={to} className="inline-flex px-6 py-3 rounded-full border border-line font-mono text-xs tracking-widest uppercase hover:border-gold hover:text-gold transition-colors">{label} →</Link></div>
@@ -38,11 +38,11 @@ export default function Home({ ready }: { ready: boolean }) {
       <AboutPhotos compact />
       <More to="/a-propos" label={t('Page À propos', 'About page')} />
       <Stats />
-      <div className="hidden md:block"><ScrollWords words={['SITES WEB', 'APPLICATIONS', 'IA', 'MOBILE MONEY']} /></div>
+      <div className="hidden md:block"><ScrollWords words={[t('SITES WEB', 'WEBSITES'), t('APPLICATIONS', 'APPS'), t('IA', 'AI'), 'MOBILE MONEY']} /></div>
       <Services />
       <div className="hidden md:block"><DrawDivider /></div>
       <ProjectStack />
-      <div className="hidden md:block"><ScrollWords words={['PROJETS', 'RÉALISÉS', 'EN PRODUCTION']} rev fill /></div>
+      <div className="hidden md:block"><ScrollWords words={[t('PROJETS', 'PROJECTS'), t('RÉALISÉS', 'SHIPPED'), t('EN PRODUCTION', 'IN PRODUCTION')]} rev fill /></div>
       <SkillsPinned />
       <GithubLive />
       <MotionDesign />

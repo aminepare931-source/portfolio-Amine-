@@ -4,14 +4,15 @@ export default {
   theme: {
     extend: {
       colors: {
-        bg: '#050b1f',
-        bg2: '#0a1432',
-        ink: '#eaf1ff',
-        muted: '#8fa3c7',
-        blue: '#1a82ff',
-        brand: '#0068e8',
-        gold: '#ffc933',
-        line: 'rgba(234,241,255,0.12)',
+        bg: 'rgb(var(--c-bg) / <alpha-value>)',
+        bg2: 'rgb(var(--c-bg2) / <alpha-value>)',
+        ink: 'rgb(var(--c-ink) / <alpha-value>)',
+        muted: 'rgb(var(--c-muted) / <alpha-value>)',
+        blue: 'rgb(var(--c-blue) / <alpha-value>)',
+        brand: 'rgb(var(--c-brand) / <alpha-value>)',
+        gold: 'rgb(var(--c-gold) / <alpha-value>)',
+        ongold: '#050b1f',
+        line: 'rgb(var(--c-ink) / 0.12)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

@@ -1,3 +1,4 @@
+import { ThemeProvider } from './context/ThemeContext'
 import { useCallback, useEffect, useState } from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import { LanguageProvider } from './context/LanguageContext'
@@ -23,7 +24,7 @@ export default function App() {
   const done = useCallback(() => setReady(true), [])
   useEffect(() => { prefetchProjects() }, [])
   return (
-    <LanguageProvider>
+    <ThemeProvider><LanguageProvider>
       <Router>
         <div className="noise">
           <Smooth />
@@ -47,6 +48,6 @@ export default function App() {
           <Footer />
         </div>
       </Router>
-    </LanguageProvider>
+    </LanguageProvider></ThemeProvider>
   )
 }

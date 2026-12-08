@@ -64,7 +64,7 @@ export default function AboutPhotos({ compact = false }: { compact?: boolean }) 
           {P.map(([a, b], i) => { const Ic = PI[i]; return <div key={a} className="ab-t flex gap-4 rounded-2xl border border-line p-5 bg-bg2/50"><span className="w-11 h-11 rounded-xl bg-gold/15 text-gold flex items-center justify-center shrink-0"><Ic size={22} /></span><div><div className="font-display font-bold text-lg">{a}</div><div className="text-sm text-muted mt-1">{b}</div></div></div> })}
         </div>
         <div className="ab-t mt-8 flex flex-wrap gap-3">
-          <Magnetic><a href="/assets/cv.pdf" target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t('Télécharger mon CV', 'Download my CV')} ↓</a></Magnetic>
+          <Magnetic><a href="/assets/cv.pdf" target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-ongold font-bold text-sm">{t('Télécharger mon CV', 'Download my CV')} ↓</a></Magnetic>
           <Magnetic><Link to="/contact" className="inline-flex px-7 py-4 rounded-full border border-line font-semibold text-sm hover:border-gold transition-colors">{t('Me contacter', 'Contact me')}</Link></Magnetic>
         </div>
       </div>

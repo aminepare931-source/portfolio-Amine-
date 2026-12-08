@@ -1,7 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { User, Briefcase, FolderGit2, Code2, Route, Camera, Mail } from 'lucide-react'
+import { Sun, Moon, User, Briefcase, FolderGit2, Code2, Route, Camera, Mail } from 'lucide-react'
 import { gsap, lenis, scrollToId } from '../lib/motion'
+import { useTheme } from '../context/ThemeContext'
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
 
@@ -9,6 +10,7 @@ const DIGITAL = 'https://amine-digital-services.vercel.app'
 
 export default function Nav() {
   const { t, lang, toggleLang } = useLanguage()
+  const { theme, toggleTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const menu = useRef<HTMLDivElement>(null)
@@ -62,12 +64,13 @@ export default function Nav() {
           <span>AMINE<span className="text-gold">.</span>DEV</span>
         </Link>
         <div className="flex items-center gap-2">
+          <button onClick={toggleTheme} aria-label={t('Changer de thème', 'Switch theme')} className="w-9 h-9 flex items-center justify-center rounded-full border border-line bg-bg/60 backdrop-blur hover:border-gold transition-colors">{theme === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</button>
           <button onClick={toggleLang} className="font-mono text-xs px-3 py-2 rounded-full border border-line bg-bg/60 backdrop-blur hover:border-gold transition-colors">{lang.toUpperCase()}</button>
           <Magnetic strength={0.25}>
-            <button onClick={() => setOpen((o) => !o)} aria-label="Menu" className="relative z-[140] flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-bg font-semibold text-sm">
+            <button onClick={() => setOpen((o) => !o)} aria-label="Menu" className="relative z-[140] flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-ongold font-semibold text-sm">
               <span className="relative w-4 h-3 block">
-                <i className={`absolute left-0 right-0 h-[2px] bg-bg transition-all ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
-                <i className={`absolute left-0 right-0 h-[2px] bg-bg transition-all ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
+                <i className={`absolute left-0 right-0 h-[2px] bg-ongold transition-all ${open ? 'top-[5px] rotate-45' : 'top-0'}`} />
+                <i className={`absolute left-0 right-0 h-[2px] bg-ongold transition-all ${open ? 'top-[5px] -rotate-45' : 'top-[10px]'}`} />
               </span>
               {open ? t('Fermer', 'Close') : 'Menu'}
             </button>

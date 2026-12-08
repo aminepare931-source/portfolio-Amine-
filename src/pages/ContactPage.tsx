@@ -10,7 +10,7 @@ export default function ContactPage() {
   const { t } = useLanguage()
   const root = useRef<HTMLDivElement>(null)
   const [s, setS] = useState<SiteSettings>(DEFAULT_SETTINGS)
-  const [f, setF] = useState({ name: '', email: '', subject: 'Projet / Opportunité', message: '' })
+  const [f, setF] = useState({ name: '', email: '', subject: '', message: '' })
   const [sent, setSent] = useState(false)
   useEffect(() => { fetchSettings().then(setS) }, [])
   useLayoutEffect(() => {
@@ -23,7 +23,7 @@ export default function ContactPage() {
   }, [])
   const submit = (e: React.FormEvent) => {
     e.preventDefault(); setSent(true)
-    window.location.href = `mailto:${s.email}?subject=${encodeURIComponent(f.subject)}&body=${encodeURIComponent(`Nom: ${f.name}\nEmail: ${f.email}\n\n${f.message}`)}`
+    window.location.href = `mailto:${s.email}?subject=${encodeURIComponent(f.subject || t('Projet / Opportunité', 'Project / Opportunity'))}&body=${encodeURIComponent(`${t('Nom', 'Name')}: ${f.name}\nEmail: ${f.email}\n\n${f.message}`)}`
     setTimeout(() => setSent(false), 4000)
   }
   const inp = 'w-full bg-transparent border-b border-line focus:border-gold outline-none py-4 text-lg placeholder:text-muted/60 transition-colors'
@@ -40,10 +40,10 @@ export default function ContactPage() {
           <input required type="email" className={inp} placeholder="Email" value={f.email} onChange={(e) => setF({ ...f, email: e.target.value })} />
           <input className={inp} placeholder={t('Sujet', 'Subject')} value={f.subject} onChange={(e) => setF({ ...f, subject: e.target.value })} />
           <textarea required rows={5} className={inp + ' resize-none'} placeholder={t('Parlez-moi de votre projet…', 'Tell me about your project…')} value={f.message} onChange={(e) => setF({ ...f, message: e.target.value })} />
-          <Magnetic className="mt-8"><button className="px-9 py-5 rounded-full bg-gold text-bg font-bold">{sent ? t('Ouverture de votre messagerie…', 'Opening your mail app…') : t('Envoyer →', 'Send →')}</button></Magnetic>
+          <Magnetic className="mt-8"><button className="px-9 py-5 rounded-full bg-gold text-ongold font-bold">{sent ? t('Ouverture de votre messagerie…', 'Opening your mail app…') : t('Envoyer →', 'Send →')}</button></Magnetic>
         </form>
         <div className="cp-f space-y-6">
-          <a href={`https://wa.me/${s.whatsapp}?text=Bonjour%20Amine`} target="_blank" rel="noreferrer" className="block rounded-3xl p-7 bg-gold text-bg"><div className="font-mono text-xs tracking-widest mb-2">WHATSAPP</div><div className="font-display font-bold text-3xl">{s.phone} ↗</div></a>
+          <a href={`https://wa.me/${s.whatsapp}?text=${encodeURIComponent(t('Bonjour Amine', 'Hello Amine'))}`} target="_blank" rel="noreferrer" className="block rounded-3xl p-7 bg-gold text-ongold"><div className="font-mono text-xs tracking-widest mb-2">WHATSAPP</div><div className="font-display font-bold text-3xl">{s.phone} ↗</div></a>
           <a href={`mailto:${s.email}`} className="block rounded-3xl p-7 border border-line hover:border-gold transition-colors"><div className="font-mono text-xs tracking-widest text-gold mb-2">EMAIL</div><div className="font-display font-bold text-2xl break-all">{s.email}</div></a>
           <div className="rounded-3xl p-7 border border-line"><div className="font-mono text-xs tracking-widest text-gold mb-2">{t('BASÉ À', 'BASED IN')}</div><div className="font-display font-bold text-2xl">Bobo-Dioulasso, Burkina Faso</div><div className="text-muted mt-1 text-sm">{t('Disponible en remote dans le monde entier.', 'Available remotely worldwide.')}</div></div>
           <div className="flex gap-3 flex-wrap text-sm font-mono">

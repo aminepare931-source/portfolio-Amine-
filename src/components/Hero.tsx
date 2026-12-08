@@ -48,7 +48,7 @@ export default function Hero({ ready }: { ready: boolean }) {
       <div className="h-av absolute right-[-6%] sm:right-[4%] -bottom-[6vw] sm:bottom-0 w-[56vw] sm:w-[38vw] max-w-[640px] z-10">
         <div className="h-av-in relative">
           <div className="orbit absolute left-[-25%] top-[-14%] w-[150%] aspect-square pointer-events-none"><div className="orbit-spin absolute inset-0">
-            <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full"><circle cx="50" cy="50" r="49" fill="none" stroke="rgba(234,241,255,.14)" strokeDasharray="1 2.2" strokeWidth=".25" /><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,201,51,.22)" strokeWidth=".2" /></svg>
+            <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full"><circle cx="50" cy="50" r="49" fill="none" stroke="currentColor" strokeOpacity=".14" strokeDasharray="1 2.2" strokeWidth=".25" /><circle cx="50" cy="50" r="36" fill="none" stroke="rgba(255,201,51,.22)" strokeWidth=".2" /></svg>
             {ORB.map(([Ic, col], i) => { const a = (i / ORB.length) * Math.PI * 2; return (
               <div key={i} className="orb-i absolute w-[9%] aspect-square" style={{ left: `${50 + 49 * Math.cos(a) - 4.5}%`, top: `${50 + 49 * Math.sin(a) - 4.5}%` }}>
                 <div className="orb-in w-full h-full rounded-2xl bg-bg/80 backdrop-blur border border-line flex items-center justify-center">
@@ -73,7 +73,7 @@ export default function Hero({ ready }: { ready: boolean }) {
           {t('Je fais des sites, des applis et de l’IA pour les entreprises africaines. Et ça se paye en Mobile Money.', 'I build websites, apps and AI for African businesses. And you can pay with Mobile Money.')}
         </div>
         <div className="h-fade mt-7 flex flex-wrap gap-3 items-center">
-          <Magnetic><Link to="/projets" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold text-sm">{t('Voir mes projets', 'See my work')} →</Link></Magnetic>
+          <Magnetic><Link to="/projets" className="inline-flex px-7 py-4 rounded-full bg-gold text-ongold font-bold text-sm">{t('Voir mes projets', 'See my work')} →</Link></Magnetic>
           <Magnetic><Link to="/contact" className="inline-flex px-7 py-4 rounded-full border border-line text-ink font-semibold text-sm backdrop-blur hover:border-gold transition-colors">{t('Me contacter', 'Contact me')}</Link></Magnetic>
         </div>
       </div>

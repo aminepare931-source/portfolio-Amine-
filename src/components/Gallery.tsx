@@ -30,7 +30,7 @@ export default function Gallery({ compact = false }: { compact?: boolean }) {
       <div className="columns-2 lg:columns-3 gap-3 sm:gap-5">
         {ITEMS.map(([src, label, desc], i) => (
           compact && i > 3 ? null :
-          <button key={src + i} onClick={() => setOpen(i)} data-cursor className="gl-c group relative block w-full mb-3 sm:mb-5 overflow-hidden rounded-[22px] border border-line text-left break-inside-avoid" style={{ aspectRatio: i % 3 === 1 ? '3/4' : i % 3 === 2 ? '1/1' : '4/5', background: '#0a1432' }}>
+          <button key={src + i} onClick={() => setOpen(i)} data-cursor className="keep-dark gl-c group relative block w-full mb-3 sm:mb-5 overflow-hidden rounded-[22px] border border-line text-left break-inside-avoid" style={{ aspectRatio: i % 3 === 1 ? '3/4' : i % 3 === 2 ? '1/1' : '4/5', background: '#0a1432' }}>
             <img src={src} alt={label} loading="lazy" className="w-full h-[112%] object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700" />
             <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5 bg-gradient-to-t from-bg/90 to-transparent opacity-0 group-hover:opacity-100 translate-y-3 group-hover:translate-y-0 transition-all duration-500">
               <div className="font-display font-bold text-lg">{label}</div>

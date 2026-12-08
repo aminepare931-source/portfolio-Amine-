@@ -1,7 +1,12 @@
 import { useEffect } from 'react'
-import { SITE } from '../seoRoutes'
+import { SITE, PAGE_SEO_EN } from '../seoRoutes'
+import { useLanguage } from '../context/LanguageContext'
 
-export default function Seo({ title, description, path, jsonLd }: { title: string; description: string; path: string; jsonLd?: object }) {
+export default function Seo({ title: t0, description: d0, path, jsonLd }: { title: string; description: string; path: string; jsonLd?: object }) {
+  const { lang } = useLanguage()
+  const en = lang === 'en' ? PAGE_SEO_EN[path] : undefined
+  const title = en?.title || t0
+  const description = en?.description || d0
   useEffect(() => {
     const prev = document.title
     document.title = title

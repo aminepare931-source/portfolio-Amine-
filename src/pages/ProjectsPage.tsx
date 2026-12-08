@@ -34,7 +34,7 @@ export default function ProjectsPage() {
         {([['all', t('Tous', 'All'), '']] as [string, string, string][]).concat(['deployed', 'in_progress', 'paused', 'done'].map((k) => [k, statusMeta(k as Project['status'], t).label, statusMeta(k as Project['status'], t).dot] as [string, string, string])).map(([k, label, dot]) => {
           const n = k === 'all' ? list.length : list.filter((p) => statusMeta(p.status, t).key === k).length
           if (k !== 'all' && !n) return null
-          return <button key={k} onClick={() => setFilter(k)} className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono border transition-colors ${filter === k ? 'bg-gold text-bg border-gold' : 'border-line hover:border-gold'}`}>{dot && <i className="w-2 h-2 rounded-full" style={{ background: dot }} />}{label} ({n})</button>
+          return <button key={k} onClick={() => setFilter(k)} className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-mono border transition-colors ${filter === k ? 'bg-gold text-ongold border-gold' : 'border-line hover:border-gold'}`}>{dot && <i className="w-2 h-2 rounded-full" style={{ background: dot }} />}{label} ({n})</button>
         })}
       </div>
       {groupByLang(list.filter((p) => filter === 'all' || statusMeta(p.status, t).key === filter)).map((g) => (
@@ -51,7 +51,7 @@ export default function ProjectsPage() {
               <span className="font-display font-bold text-[clamp(28px,6vw,80px)] tracking-tighter leading-none flex-1 min-w-[60%] group-hover:translate-x-4 transition-transform duration-500">{p.name}</span>
               <StatusBadge status={p.status} t={t} className="hidden sm:inline-flex" />
               <span className="hidden md:flex gap-2">{p.tags.slice(0, 3).map((tg) => <i key={tg} className="not-italic px-3 py-1 rounded-full border border-line text-xs font-mono">{tg}</i>)}</span>
-              <span className="w-12 h-12 rounded-full border border-line flex items-center justify-center group-hover:bg-gold group-hover:text-bg group-hover:border-gold transition-colors">↗</span>
+              <span className="w-12 h-12 rounded-full border border-line flex items-center justify-center group-hover:bg-gold group-hover:text-ongold group-hover:border-gold transition-colors">↗</span>
               <span className="absolute left-0 bottom-0 h-[2px] w-0 group-hover:w-full transition-all duration-700" style={{ background: p.color || '#1a82ff' }} />
             </Link>
           ))}</div>

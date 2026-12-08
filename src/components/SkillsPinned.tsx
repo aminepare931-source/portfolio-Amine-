@@ -49,7 +49,7 @@ export default function SkillsPinned() {
           <Link to="/competences" className="font-mono text-xs text-gold shrink-0">{t('Tout voir', 'See all')} →</Link>
         </div>
         <div className="flex gap-2 overflow-x-auto pb-3 -mx-5 px-5 [scrollbar-width:none]">
-          {cats.map((x, i) => { const Ic = CAT_ICONS[i % CAT_ICONS.length]; return <button key={x.id} onClick={() => setTab(i)} className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border ${i === tab ? 'bg-gold text-bg border-gold' : 'border-line'}`}><Ic size={14} />{x.label}</button> })}
+          {cats.map((x, i) => { const Ic = CAT_ICONS[i % CAT_ICONS.length]; return <button key={x.id} onClick={() => setTab(i)} className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-xs font-semibold border ${i === tab ? 'bg-gold text-ongold border-gold' : 'border-line'}`}><Ic size={14} />{x.label}</button> })}
         </div>
         <div className="grid grid-cols-2 gap-2.5 mt-3">
           {c.skills.map((s) => { const SI = skillIcon(s.n); const col = s.color === '#000000' ? '#eaf1ff' : s.color; return (
@@ -75,7 +75,7 @@ export default function SkillsPinned() {
             return (
               <div key={c.id} className="sp-panel absolute inset-0">
                 <div className="sp-title flex items-center gap-3 mb-5 sm:mb-8">
-                  <span className="w-11 h-11 rounded-2xl bg-gold text-bg flex items-center justify-center"><Ic size={22} /></span>
+                  <span className="w-11 h-11 rounded-2xl bg-gold text-ongold flex items-center justify-center"><Ic size={22} /></span>
                   <span className="font-display font-bold text-xl sm:text-3xl">{c.label}</span>
                   <span className="font-mono text-xs text-muted ml-auto">{String(i + 1).padStart(2, '0')} / {String(cats.length).padStart(2, '0')}</span>
                 </div>
@@ -86,7 +86,7 @@ export default function SkillsPinned() {
                     return (
                       <div key={s.n} className="sp-tile rounded-2xl sm:rounded-3xl border border-line bg-bg2/60 p-3.5 sm:p-5 flex items-center gap-3 sm:gap-4">
                         <div className="relative shrink-0 w-12 h-12 sm:w-16 sm:h-16">
-                          <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90"><circle cx="22" cy="22" r="18" fill="none" stroke="rgba(234,241,255,.12)" strokeWidth="3" /><circle className="sp-ring" data-pct={s.pct} cx="22" cy="22" r="18" fill="none" stroke={col} strokeWidth="3" strokeLinecap="round" strokeDasharray="113" strokeDashoffset="113" /></svg>
+                          <svg viewBox="0 0 44 44" className="absolute inset-0 -rotate-90"><circle cx="22" cy="22" r="18" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="3" /><circle className="sp-ring" data-pct={s.pct} cx="22" cy="22" r="18" fill="none" stroke={col} strokeWidth="3" strokeLinecap="round" strokeDasharray="113" strokeDashoffset="113" /></svg>
                           <SI className="absolute inset-0 m-auto" size={22} style={{ color: col }} />
                         </div>
                         <div className="min-w-0"><div className="font-display font-bold text-sm sm:text-base leading-tight">{s.n}</div><div className="font-mono text-[11px] text-muted mt-0.5">{s.pct}% · {s.lvl}</div></div>

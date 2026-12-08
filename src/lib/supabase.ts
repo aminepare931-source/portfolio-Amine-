@@ -21,6 +21,24 @@ export interface Project {
   metrics?: { label: string; value: string }[]
   architecture?: string[]
   status?: 'deployed' | 'in_progress' | 'paused' | 'done'
+  // Versions anglaises (colonnes optionnelles dans Supabase)
+  tagline_en?: string | null
+  description_en?: string | null
+  fullDescription_en?: string | null
+  keyFeatures_en?: string[] | null
+  metrics_en?: { label: string; value: string }[] | null
+}
+
+export function localizeProject(p: Project, lang: 'fr' | 'en'): Project {
+  if (lang !== 'en') return p
+  return {
+    ...p,
+    tagline: p.tagline_en || p.tagline,
+    description: p.description_en || p.description,
+    fullDescription: p.fullDescription_en || p.fullDescription,
+    keyFeatures: p.keyFeatures_en && p.keyFeatures_en.length ? p.keyFeatures_en : p.keyFeatures,
+    metrics: p.metrics_en && p.metrics_en.length ? p.metrics_en : p.metrics,
+  }
 }
 
 // Cache mémoire + sessionStorage pour éviter de refaire l'appel réseau

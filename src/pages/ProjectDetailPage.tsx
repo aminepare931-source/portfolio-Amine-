@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { gsap, prefersReduced } from '../lib/motion'
-import { fetchProjects, Project } from '../lib/supabase'
+import { fetchProjects, localizeProject, Project } from '../lib/supabase'
 import { FEATURED_PROJECTS } from '../data/projectsData'
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from '../components/motion/Magnetic'
@@ -10,12 +10,12 @@ import { StatusBadge } from '../lib/status'
 
 export default function ProjectDetailPage() {
   const { id } = useParams()
-  const { t } = useLanguage()
+  const { t, lang } = useLanguage()
   const root = useRef<HTMLDivElement>(null)
   const [all, setAll] = useState<Project[]>(FEATURED_PROJECTS as unknown as Project[])
   useEffect(() => { fetchProjects().then(setAll) }, [])
   const i = all.findIndex((p) => p.id === id)
-  const p = all[i]
+  const p = all[i] ? localizeProject(all[i], lang) : all[i]
   const next = all[(i + 1) % all.length]
 
   useLayoutEffect(() => {
@@ -41,7 +41,7 @@ export default function ProjectDetailPage() {
         <p className="pd-f mt-8 max-w-2xl text-xl sm:text-2xl text-ink/90 leading-snug">{p.tagline || p.description}</p>
         <div className="pd-f mt-6"><StatusBadge status={p.status} t={t} /></div>
         <div className="pd-f mt-4 flex flex-wrap gap-2">{p.tags.map((tg) => <span key={tg} className="px-3 py-1.5 rounded-full border border-line text-xs font-mono bg-bg/40">{tg}</span>)}</div>
-        {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-bg font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
+        {p.url && <Magnetic className="pd-f mt-8"><a href={p.url} target="_blank" rel="noreferrer" className="inline-flex px-7 py-4 rounded-full bg-gold text-ongold font-bold">{t('Visiter le site', 'Visit site')} ↗</a></Magnetic>}
       </div>
 
       {p.img && <div className="px-5 sm:px-10 max-w-[1200px] mx-auto mt-8"><img src={p.img} alt={p.name} className="pd-r w-full sm:w-auto sm:max-w-[560px] max-h-[260px] sm:max-h-[300px] rounded-2xl border border-line object-cover" /></div>}

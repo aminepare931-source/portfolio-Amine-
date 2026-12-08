@@ -18,6 +18,8 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     return 'fr'
   })
 
+  useEffect(() => { document.documentElement.lang = lang }, [lang])
+
   const setLang = (newLang: Language) => {
     setLangState(newLang)
     localStorage.setItem('amine_portfolio_lang', newLang)

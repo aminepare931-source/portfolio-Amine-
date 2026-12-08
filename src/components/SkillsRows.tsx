@@ -35,7 +35,7 @@ export default function SkillsRows() {
       </h2>
       <div className="flex flex-wrap gap-2 mb-10">
         {cats.map((c, i) => { const CIc = CI[i % CI.length]; return (
-          <button key={c.id} onClick={() => setTab(i)} className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border transition-colors ${i === tab ? 'bg-gold text-bg border-gold' : 'border-line hover:border-gold'}`}><CIc size={16} />{c.label}</button>
+          <button key={c.id} onClick={() => setTab(i)} className={`inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-semibold border transition-colors ${i === tab ? 'bg-gold text-ongold border-gold' : 'border-line hover:border-gold'}`}><CIc size={16} />{c.label}</button>
         ) })}
       </div>
       <div className="grid md:grid-cols-2 gap-4">

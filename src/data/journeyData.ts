@@ -9,7 +9,7 @@ export const getMilestones = (t: T) => [
         'Déjà avant 2023, premières expériences dans le digital : graphisme, création visuelle, e-commerce et création de contenu. Une période qui apprend à créer, présenter et vendre en ligne.',
         'Already before 2023, first experiences in digital: graphic design, visual creation, e-commerce and content creation. A period focused on creating, presenting and selling online.'
       ),
-      skills: ['Graphisme', 'E-commerce', 'Création de contenu', 'Produits digitaux'],
+      skills: [t("Graphisme", "Graphic design"), t("E-commerce", "E-commerce"), t("Création de contenu", "Content creation"), t("Produits digitaux", "Digital products")],
     },
     {
       id: 'm1',
@@ -20,7 +20,7 @@ export const getMilestones = (t: T) => [
         'Formation en maintenance informatique : installation, configuration et dépannage sur Windows, Linux et Ubuntu. Une vraie base pour comprendre ce qui se passe derrière les logiciels.',
         'Training in computer maintenance: installation, configuration and troubleshooting on Windows, Linux and Ubuntu. A real foundation for understanding what happens behind the software.'
       ),
-      skills: ['Windows / Linux / Ubuntu', 'Terminal', 'Configuration système', 'Dépannage'],
+      skills: [t("Windows / Linux / Ubuntu", "Windows / Linux / Ubuntu"), t("Terminal", "Terminal"), t("Configuration système", "System setup"), t("Dépannage", "Troubleshooting")],
     },
     {
       id: 'm2',
@@ -31,7 +31,7 @@ export const getMilestones = (t: T) => [
         'Passage du digital à la programmation : découverte des fondamentaux du développement web avant de construire de vraies applications.',
         'Transition from digital to programming: discovering web development fundamentals before building real applications.'
       ),
-      skills: ['HTML / CSS / JS', 'Logique de programmation'],
+      skills: [t("HTML / CSS / JS", "HTML / CSS / JS"), t("Logique de programmation", "Programming logic")],
     },
     {
       id: 'm3',
@@ -42,7 +42,7 @@ export const getMilestones = (t: T) => [
         'Spécialisation en développement Frontend : interfaces modernes, responsives et interactives avec React, Vite, Tailwind CSS et TypeScript.',
         'Frontend development specialization: modern, responsive and interactive interfaces with React, Vite, Tailwind CSS and TypeScript.'
       ),
-      skills: ['React', 'Vite', 'Tailwind CSS', 'TypeScript', 'Animations'],
+      skills: [t("React", "React"), t("Vite", "Vite"), t("Tailwind CSS", "Tailwind CSS"), t("TypeScript", "TypeScript"), t("Animations", "Animations")],
     },
     {
       id: 'm4',
@@ -53,7 +53,7 @@ export const getMilestones = (t: T) => [
         'Approfondissement du Backend : API, bases de données, authentification, logique métier. Une évolution vers un profil Fullstack, capable de gérer une application de bout en bout.',
         'Deepening Backend skills: APIs, databases, authentication, business logic. An evolution toward a Fullstack profile, able to handle an application end-to-end.'
       ),
-      skills: ['API REST', 'Bases de données', 'Authentification', 'Architecture'],
+      skills: [t("API REST", "REST APIs"), t("Bases de données", "Databases"), t("Authentification", "Authentication"), t("Architecture", "Architecture")],
     },
     {
       id: 'm5',
@@ -64,7 +64,7 @@ export const getMilestones = (t: T) => [
         'Élargissement vers le développement mobile, pour créer des produits accessibles aussi bien sur le Web que sur mobile.',
         'Expansion into mobile development, to build products accessible on both the Web and mobile.'
       ),
-      skills: ['Développement mobile', 'Multiplateforme'],
+      skills: [t("Développement mobile", "Mobile development"), t("Multiplateforme", "Cross-platform")],
     },
     {
       id: 'm6',
@@ -75,7 +75,7 @@ export const getMilestones = (t: T) => [
         'Maîtrise de Git et GitHub : gestion des versions, branches, pull requests, workflows de développement et déploiement — le passage à une vraie gestion de projet.',
         'Mastery of Git and GitHub: version control, branches, pull requests, development workflows and deployment — the shift to real project management.'
       ),
-      skills: ['Git', 'GitHub', 'Branches & PR', 'Workflows CI/CD'],
+      skills: [t("Git", "Git"), t("GitHub", "GitHub"), t("Branches & PR", "Branches & PR"), t("Workflows CI/CD", "Workflows CI/CD")],
     },
     {
       id: 'm7',
@@ -86,7 +86,7 @@ export const getMilestones = (t: T) => [
         'Renforcement des compétences en sécurité : authentification, autorisations, protection des API et bonnes pratiques pour construire des applications plus sûres.',
         'Strengthening security skills: authentication, authorization, API protection and best practices for building safer applications.'
       ),
-      skills: ['Authentification & Autorisation', 'Protection API', 'Bonnes pratiques'],
+      skills: [t("Authentification & Autorisation", "Authentification & Autorisation"), t("Protection API", "Protection API"), t("Bonnes pratiques", "Bonnes pratiques")],
     },
     {
       id: 'm8',
@@ -97,7 +97,7 @@ export const getMilestones = (t: T) => [
         'Intégration de l\'intelligence artificielle dans les applications : au-delà de l\'usage de l\'IA pour générer du code, la création de fonctionnalités basées sur l\'IA.',
         'Integrating artificial intelligence into applications: beyond using AI to generate code, building actual AI-powered features.'
       ),
-      skills: ['Intégration IA', 'Fonctionnalités IA'],
+      skills: [t("Intégration IA", "AI integration"), t("Fonctionnalités IA", "AI features")],
     },
     {
       id: 'm9',
@@ -108,6 +108,6 @@ export const getMilestones = (t: T) => [
         'Aujourd\'hui, connecter différents outils et services pour automatiser des tâches et construire des systèmes capables d\'exécuter des processus avec moins d\'intervention humaine.',
         'Today, connecting different tools and services to automate tasks and build systems capable of running processes with less human intervention.'
       ),
-      skills: ['Automatisation', 'Intégrations API', 'Systèmes connectés'],
+      skills: [t("Automatisation", "Automation"), t("Intégrations API", "API integrations"), t("Systèmes connectés", "Connected systems")],
     },
   ]

@@ -17,6 +17,11 @@ export interface ProjectCaseStudy {
   metrics: { label: string; value: string }[]
   keyFeatures: string[]
   architecture: string[]
+  tagline_en?: string
+  description_en?: string
+  fullDescription_en?: string
+  keyFeatures_en?: string[]
+  metrics_en?: { label: string; value: string }[]
 }
 
 export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
@@ -48,6 +53,11 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       'Design responsive optimisé pour smartphones à connexion modérée',
     ],
     architecture: ['React 18 / Vite', 'Supabase PostgreSQL & RLS', 'Edge Functions', 'CinetPay Webhook Gateway'],
+    tagline_en: "Premium tech e-commerce platform with Mobile Money payment",
+    description_en: "A complete tech store built from scratch: Supabase backend, CinetPay API, automated WhatsApp notifications.",
+    fullDescription_en: "EMBF Boutique is a modern e-commerce platform built for the realities of the Burkinab\u00e8 and West African market. It has a dynamic cart, real-time stock management, smooth Mobile Money payment (Orange Money, Moov Money) and direct ordering through WhatsApp.",
+    metrics_en: [{"label": "Conversion rate", "value": "+35%"}, {"label": "Automated payments", "value": "100% Mobile Money"}, {"label": "Load time", "value": "< 1.2s"}],
+    keyFeatures_en: ["Secure Mobile Money payment through the CinetPay API", "Instant order flow synced with WhatsApp", "Admin dashboard to manage products and orders", "Authentication and media storage handled by Supabase", "Responsive design tuned for smartphones on average connections"],
   },
   {
     id: 'techbf-marketplace',
@@ -76,6 +86,11 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       'Système de parrainage et de badges de vérification',
     ],
     architecture: ['React Frontend', 'Express REST & WebSocket Engine', 'PostgreSQL DB', 'Cloudflare CDN'],
+    tagline_en: "Services marketplace connecting people across Burkina Faso",
+    description_en: "A platform connecting craftsmen, freelancers and local clients with real-time messaging and a recommendation system.",
+    fullDescription_en: "TechBF digitalises the services sector in Burkina Faso with a trusted space where clients find qualified providers (developers, designers, technicians) and transactions stay clear.",
+    metrics_en: [{"label": "Chat response time", "value": "Real time"}, {"label": "Satisfaction score", "value": "4.9/5"}, {"label": "Provider network", "value": "Bobo & Ouaga"}],
+    keyFeatures_en: ["Real-time instant messaging between clients and providers", "Verified rating and review system", "Advanced search by location and skill", "Referral system and verification badges"],
   },
   {
     id: 'fasoko-news',
@@ -104,6 +119,11 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       'Design épuré adapté aux faibles bandes passantes',
     ],
     architecture: ['Cloudflare Workers API', 'HTML5 / CSS Custom', 'Workers KV Storage'],
+    tagline_en: "News portal and media aggregator for the Sahel and Burkina Faso",
+    description_en: "A real-time news aggregator on a serverless Cloudflare architecture, fast and with a Sahel-inspired design.",
+    fullDescription_en: "FASOKO gathers the essential news feeds of Burkina Faso and the region in a clean, ultra-fast interface that saves mobile data.",
+    metrics_en: [{"label": "Load speed", "value": "0.4s"}, {"label": "Data usage", "value": "-60%"}, {"label": "Google SEO score", "value": "98/100"}],
+    keyFeatures_en: ["Automatic multi-source aggregation (RSS, APIs)", "Worldwide edge caching on Cloudflare Workers", "Optimised offline reading (PWA ready)", "Clean design suited to low bandwidth"],
   },
   {
     id: 'auto-bot-suite',
@@ -130,5 +150,10 @@ export const FEATURED_PROJECTS: ProjectCaseStudy[] = [
       'Exportation automatique vers Google Sheets / Supabase',
     ],
     architecture: ['Python FastAPI', 'Gemini AI SDK', 'WhatsApp Business Webhook'],
+    tagline_en: "WhatsApp assistant and customer automation chatbot",
+    description_en: "A customer-service automation system connected to OpenAI/Gemini and the WhatsApp webhook.",
+    fullDescription_en: "A suite of scripts and automated agents that lets local businesses answer customers' frequent questions on WhatsApp around the clock, qualify leads and book appointments.",
+    metrics_en: [{"label": "Availability", "value": "24/7"}, {"label": "Customer time saved", "value": "15h/week"}],
+    keyFeatures_en: ["Instant personalised AI-based answers", "Automatic abandoned-cart follow-ups", "Automatic export to Google Sheets / Supabase"],
   }
 ]
