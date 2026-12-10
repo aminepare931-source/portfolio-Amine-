@@ -1,10 +1,15 @@
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { fetchProjects, Project } from '../lib/supabase'
 import { useIsMobile } from '../lib/useMedia'
 import { Globe, ShoppingCart, Smartphone, Share2, Palette, Megaphone, Bot, Building2, BarChart3, Lightbulb, GraduationCap, ShieldCheck } from 'lucide-react'
 import { gsap, prefersReduced } from '../lib/motion'
 const ICONS = [Globe, ShoppingCart, Smartphone, Share2, Palette, Megaphone, Bot, Building2, BarChart3, Lightbulb, GraduationCap, ShieldCheck]
 import { useLanguage } from '../context/LanguageContext'
 import Magnetic from './motion/Magnetic'
+
+// Projets rattachés à chaque service (par mots du nom du projet, dans l'ordre des cartes)
+const RELATED: string[][] = [['amine digital', 'fasoko'], ['embf', 'boutikbf'], ['resto', 'drive forward', "n'ba"], [], [], [], ['rachida', 'comparetout', 'autobot'], ['resto', 'drive forward'], ['boutikbf', 'resto'], [], ['permisup', 'math companion'], []]
 
 const DIGITAL = 'https://amine-digital-services.vercel.app'
 
@@ -13,6 +18,9 @@ export default function Services() {
   const root = useRef<HTMLElement>(null)
   const track = useRef<HTMLDivElement>(null)
   const mobile = useIsMobile()
+  const [projects, setProjects] = useState<Project[]>([])
+  useEffect(() => { fetchProjects().then(setProjects).catch(() => {}) }, [])
+  const relatedFor = (i: number) => (RELATED[i] || []).map((k) => projects.find((p) => p.name.toLowerCase().includes(k))).filter((p): p is Project => !!p).slice(0, 3)
 
   const S = [
     [t('Sites web & vitrines', 'Websites'), t('Un site rapide, beau et trouvable sur Google.', 'A fast, beautiful site people can find on Google.')],
@@ -55,12 +63,18 @@ export default function Services() {
       </div>
       <div ref={track} className={`flex gap-4 sm:gap-6 pl-5 sm:pl-10 pr-10 will-change-transform ${mobile ? 'overflow-x-auto snap-x snap-mandatory pb-4 [scrollbar-width:none]' : ''}`}>
         {S.map(([title, desc], i) => { const IM: Record<number, string> = { 1: 'e-commerce', 3: 'community-management', 7: 'digitalisation', 8: 'suivi-entreprise', 9: 'conseil', 10: 'formation' }; return (
-          <article key={i} className="keep-dark sv-card snap-start shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] h-[40vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, #0f2f6b, #0a1432)' }}>
+          <article key={i} className="keep-dark sv-card snap-start shrink-0 w-[78vw] sm:w-[36vw] lg:w-[26vw] max-w-[480px] min-h-[40vh] sm:h-[52vh] rounded-[28px] border border-line p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden group" style={{ background: 'linear-gradient(160deg, #0f2f6b, #0a1432)' }}>
             {IM[i] && <><img src={`/assets/services/${IM[i]}.jpg`} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:opacity-65 group-hover:scale-105 transition-all duration-700" /><div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" /></>}
             <div className="relative flex items-start justify-between"><div className="sv-num font-display font-bold text-[clamp(70px,9vw,130px)] leading-none text-transparent" style={{ WebkitTextStroke: '1.5px rgba(234,241,255,.35)' }}>{String(i + 1).padStart(2, '0')}</div>{(() => { const Ic = ICONS[i]; return <span className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gold text-ongold flex items-center justify-center shrink-0"><Ic size={26} /></span> })()}</div>
             <div className="relative">
               <h3 className="font-display font-bold text-2xl sm:text-3xl leading-tight mb-2 group-hover:text-gold transition-colors">{title}</h3>
               <p className="text-sm sm:text-base text-muted leading-relaxed">{desc}</p>
+              {relatedFor(i).length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                  <span className="font-mono text-[10px] tracking-widest uppercase text-gold/80">{t('Projets', 'Projects')}</span>
+                  {relatedFor(i).map((p) => <Link key={p.id} to={`/projets/${p.id}`} className="px-2.5 py-1 rounded-full border border-ink/25 text-xs hover:bg-gold hover:text-ongold hover:border-gold transition-colors">{p.name}</Link>)}
+                </div>
+              )}
             </div>
             <div className="absolute -right-10 -top-10 w-40 h-40 rounded-full bg-blue/20 blur-3xl group-hover:bg-gold/30 transition-colors duration-700" />
           </article>
