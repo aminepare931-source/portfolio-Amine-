@@ -11,6 +11,7 @@ import GithubLive from '../components/GithubLive'
 import MotionDesign from '../components/MotionDesign'
 import Journey from '../components/Journey'
 import Gallery from '../components/Gallery'
+import Diplomas from '../components/Diplomas'
 import Certifications from '../components/Certifications'
 import Testimonials from '../components/Testimonials'
 import ContactBig from '../components/ContactBig'
@@ -49,6 +50,7 @@ export default function Home({ ready }: { ready: boolean }) {
       <MotionDesign />
       <Journey compact />
       <More to="/parcours" label={t('Page Parcours', 'Journey page')} />
+      <Diplomas />
       <Certifications compact />
       <More to="/certifications" label={t('Page Certifications', 'Certifications page')} />
       <div className="hidden md:block"><DrawDivider /></div>
